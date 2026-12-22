@@ -1,0 +1,3 @@
+# The function checks every caller itself (owner sign-in or shared secret).
+[functions.jarvis]
+verify_jwt = false
