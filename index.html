@@ -16,6 +16,7 @@
 <style>
 :root{--bg:#0d1630;--card:#152243;--ink:#f1e7d3;--mute:#b3ab9c;--green:#dcc9a3;--on:#0d1630;--line:#293961;--warn:#f0a58c;color-scheme:dark}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;touch-action:pan-y;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(220px + env(safe-area-inset-bottom))}
 main,header{max-width:640px;margin:0 auto;padding:14px 16px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -33,8 +34,11 @@ button{cursor:pointer}
 .late{color:var(--warn)}
 .check{width:44px;flex:none;padding:0;border-radius:50%}
 .done .check{background:var(--green);color:var(--on)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0 4px}
 form .full{grid-column:1/-1}
+form>*{min-width:0}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;height:46px;text-align:start}
+input::-webkit-date-and-time-value{text-align:start}
 input,select{width:100%;min-width:0}
 label{font-size:13px;color:var(--mute);display:block}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
