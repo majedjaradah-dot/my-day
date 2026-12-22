@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Day | يومي</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Day">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0d1630">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A daily personal organizer in Arabic and English. You add tasks, school deadlines, expenses, subscriptions, and see what matters today. Dark navy and beige, with a voice button that turns speech into tasks and dates, and tabs at the bottom like a phone app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0d1630;--card:#152243;--ink:#f1e7d3;--mute:#b3ab9c;--green:#dcc9a3;--on:#0d1630;--line:#293961;--warn:#f0a58c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(220px + env(safe-area-inset-bottom))}
+main,header{max-width:640px;margin:0 auto;padding:14px 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1,h2{font-family:"El Messiri",serif;margin:0;line-height:1.25}
+h1{font-size:28px}h2{font-size:19px;margin:20px 0 8px}
+.mute{color:var(--mute);font-size:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 12px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.primary{background:var(--green);color:var(--on);border-color:var(--green);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.row .t{flex:1;min-width:0;overflow-wrap:anywhere;text-align:start;background:none;border:0;padding:0}
+.row.done .t b{text-decoration:line-through;color:var(--mute)}
+.row b{font-weight:500;display:block}
+.late{color:var(--warn)}
+.check{width:44px;flex:none;padding:0;border-radius:50%}
+.done .check{background:var(--green);color:var(--on)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+form .full{grid-column:1/-1}
+input,select{width:100%;min-width:0}
+label{font-size:13px;color:var(--mute);display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px}
+.stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+[aria-pressed="true"]{background:var(--green);color:var(--on)}
+nav{position:fixed;inset-inline:0;bottom:0;display:flex;gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-width:0;border:0;padding:4px 0;font-size:12px}
+#note{color:var(--warn);font-size:14px}
+#mic{position:fixed;inset-inline-end:16px;bottom:calc(132px + env(safe-area-inset-bottom));border-radius:30px;min-height:56px;padding:0 20px;box-shadow:0 6px 20px #0008}
+#sheet{position:fixed;inset:0;background:#060b1acc;display:flex;align-items:flex-end;z-index:2}
+#sheet[hidden]{display:none}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:640px;max-height:88%;overflow:auto;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.two{display:flex;gap:8px}.two button{flex:1}
+textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;min-height:110px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+nav button{font-size:12px}
+#gear{position:fixed;inset-inline-end:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;border-radius:50%;font-size:22px}
+</style>
+</head>
+<body>
+<header><div><h1 id="title"></h1><div class="mute" id="date"></div></div><button id="lang" type="button"></button></header>
+<main><div id="note" role="status"></div><div id="view"></div></main>
+<nav id="nav"></nav>
+<button id="mic" type="button" class="primary"></button>
+<button id="gear" type="button" data-tab="settings">⚙</button>
+<div id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="v-title">
+<h2 id="v-title" style="margin:0"></h2><div class="mute" id="v-help"></div>
+<div class="two" id="v-speak"><button type="button" data-say="ar-SA"></button><button type="button" data-say="en-US"></button></div>
+<textarea id="v-text" dir="auto"></textarea>
+<div id="v-status" class="mute" role="status"></div><div id="v-found"></div>
+<div class="two"><button type="button" id="v-go" class="primary"></button><button type="button" id="v-close"></button></div>
+</div></div>
+<script>
+const blobs={};
+const idb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open("myday-files",1);o.onupgradeneeded=()=>o.result.createObjectStore("f");o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction("f",mode),r=fn(t.objectStore("f"));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)}});
+const read=()=>JSON.parse(localStorage.getItem("myday")||"{}");
+const SB="https://ylirrqdukrxawvihzvwq.supabase.co",KEY="sb_publishable_Gj1FUogC0e17ixBxCrlFpQ_0x4Qj9Ie";
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},keep=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let listener=()=>{},fresh=false,syncState="",syncAt="",syncing=false,again=false,timer;
+const session=()=>load("myday-session",null);
+const emit=()=>listener({docs:Object.entries(read()).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:!!session()&&!fresh}});
+const write=fn=>{const d=read(),old=new Map(Object.entries(d).map(([k,v])=>[k,JSON.stringify(v)]));fn(d);const dirty=load("myday-dirty",{}),now=Date.now();
+for(const id of new Set([...old.keys(),...Object.keys(d)])){const v=d[id];if((v?JSON.stringify(v):undefined)===old.get(id))continue;if((v||JSON.parse(old.get(id))).k==="file")continue;dirty[id]=now}
+keep("myday",d);keep("myday-dirty",dirty);clearTimeout(timer);timer=setTimeout(sync,600)};
+const store={doc:id=>({set:async v=>write(d=>d[id]=v),delete:async()=>write(d=>delete d[id])}),onSnapshot:ok=>{listener=ok;emit();sync()}};
+async function auth(type,body){const r=await fetch(SB+"/auth/v1/token?grant_type="+type,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
+const j=await r.json().catch(()=>({}));if(!r.ok)throw{status:r.status,message:j.error_description||j.msg||j.message||String(r.status)};
+keep("myday-session",{access:j.access_token,refresh:j.refresh_token,until:Date.now()+(j.expires_in-60)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id})}
+async function api(path,opts={}){let s=session();if(Date.now()>s.until){await auth("refresh_token",{refresh_token:s.refresh});s=session()}
+const r=await fetch(SB+"/rest/v1/"+path,{...opts,headers:{apikey:KEY,Authorization:"Bearer "+s.access,"Content-Type":"application/json",...opts.headers}});
+if(!r.ok){if(r.status===401)keep("myday-session",{...s,until:0});throw{message:String(r.status)}}return r}
+const paint=()=>window.onsync&&window.onsync();
+async function sync(){if(!session()){syncState="";return}if(syncing){again=true;return}syncing=true;syncState="busy";paint();
+try{const rows=[];for(let from=0;;from+=1000){const page=await(await api("items?select=id,data,deleted,updated_at&order=id&limit=1000&offset="+from)).json();rows.push(...page);if(page.length<1000)break}
+const remote=new Map(rows.map(r=>[r.id,r])),local=read(),dirty=load("myday-dirty",{}),uid=session().uid;
+if(load("myday-owner","")!==uid){for(const[id,v]of Object.entries(local))if(!remote.has(id)&&v.k!=="file")dirty[id]=Date.now()}
+const send=[],sent={};for(const[id,t]of Object.entries(dirty)){const r=remote.get(id);if(r&&Date.parse(r.updated_at)>t){delete dirty[id];continue}send.push({id,data:local[id]||null,deleted:!local[id],updated_at:new Date(t).toISOString()});sent[id]=t}
+keep("myday-dirty",dirty);keep("myday-owner",uid);
+if(send.length)await api("items?on_conflict=user_id,id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(send)});
+const d=read(),left=load("myday-dirty",{}),before=JSON.stringify(d);for(const id in sent)if(left[id]===sent[id])delete left[id];
+for(const r of rows){if(left[r.id]||sent[r.id])continue;if(r.deleted)delete d[r.id];else d[r.id]=r.data}
+keep("myday",d);keep("myday-dirty",left);const first=!fresh;fresh=true;syncState="ok";syncAt=new Date().toTimeString().slice(0,5);if(first||JSON.stringify(d)!==before)emit()}
+catch(e){if(e.status===400||e.status===401||e.status===403){localStorage.removeItem("myday-session");syncState=""}else syncState="error"}
+syncing=false;paint();if(again){again=false;sync()}}
+async function signIn(email,password){await auth("password",{email,password});fresh=false;await sync()}
+function signOut(){localStorage.removeItem("myday-session");localStorage.removeItem("myday-owner");syncState="";fresh=false;emit();paint()}
+addEventListener("online",sync);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},20000);
+const files={upload:async f=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);await idb("readwrite",s=>s.put(f,id));blobs[id]=URL.createObjectURL(f);return{id,contentType:f.type||"application/octet-stream"}},delete:async id=>{await idb("readwrite",s=>s.delete(id));delete blobs[id]}};
+const share={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(e=>{if(e.name!=="AbortError")throw e});const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}};
+window.claude={use:async n=>{if(n==="assets"){try{for(const d of Object.values(read()))if(d.k==="file"){const b=await idb("readonly",s=>s.get(d.asset));if(b)blobs[d.asset]=URL.createObjectURL(b)}return files}catch(e){return null}}return{db:{collection:()=>store},user:{id:async()=>"me"},downloads:share}[n]||null}};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+<script>
+const S={
+en:{app:"My Day",today:"Today",tasks:"Tasks",money:"Money",subs:"Subs",health:"Health",school:"School",personal:"Personal",reframe:"Reframe",all:"All",what:"What needs doing?",due:"Due date",add:"Add",save:"Save",cancel:"Cancel",del:"Delete",sure:"Tap again",list:"List",empty:"Nothing here yet.",clear:"Nothing due today.",overdue:"overdue",spent:"Spent this month",income:"Income this month",expense:"Expense",inc:"Income",amount:"Amount (SAR)",name:"Name",date:"Date",monthly:"Monthly",yearly:"Yearly",next:"Next payment",permonth:"Subscriptions per month",water:"Glasses of water",sleep:"Hours of sleep",ex:"Exercise (minutes)",log:"Today's health",hist:"Recent days",hw:"Homework or exam",subject:"Subject",open:"Open tasks",soon:"Due today",up:"Payments in the next 7 days",other:"ع",settings:"Settings",sync:"Sync",synchint:"Sign in with the user you made in Supabase, on each device.",email:"Email",pass:"Password",signin:"Sign in",signout:"Sign out",now:"Sync now",synced:"Synced at",syncing:"Syncing…",syncfail:"Could not sync. Check your internet. Your changes are kept and will be sent later.",backup:"Backup",export:"Save a copy",import_:"Restore",bkhint:"Save a copy to Files now and then. Uploaded files stay on this device and are not included.",bkbad:"That is not a My Day backup file.",rtasks:"Reframe tasks",ptasks:"Personal tasks",cashs:"Cash savings",cash_:"To cash savings",cashed:"Moved to cash savings",projects:"Projects",pname:"Project name",step:"Next step",addp:"Add project",next_:"Next",nostep:"No next step yet. Add one.",suggest:"Suggest a next step",thinking:"Thinking…",addstep:"Add this step",nosuggest:"I could not suggest a step right now. Try again.",files:"Files",upload:"Upload files",uploading:"Uploading…",ftypes:"Images, PDF, video, CSV or text, up to 32 MB each.",nofiles:"Uploading is not available in this view.",upfail:"Could not upload",dl:"Save",dlfail:"Could not save the file in this view.",balance:"Balance",savings:"Bank savings",setw:"Edit balance",quick:"Type or paste a purchase or transfer",qhint:"Example: coffee 18, or got 500 from Ali. Leave out card and account numbers.",read:"Read it",cat:"Category",save_:"To bank savings",wallet:"Wallet",stats:"Analysis",food:"Food and drinks",transport:"Transport",shopping:"Shopping",bills:"Bills",subscr:"Subscriptions",healthc:"Health",schoolc:"School",cafe:"Reframe",other_:"Other",noamt:"I could not find an amount. Add one, like: coffee 18.",saved_:"Moved to bank savings",net:"Income minus spending",pace:"At this pace, month total",fast:"You are spending faster than last month.",slow:"You are spending less than last month.",same:"Your spending is close to last month.",nocomp:"No spending from last month to compare with yet.",sofar:"Same days last month",top:"Biggest purchases",where:"Where it went",most:"Most goes to",voice:"Voice",vtitle:"Say your tasks and dates",vhelp:"Tap a language and speak. You can also type, or use the mic on your keyboard.",stop:"Stop",listen:"Listening…",sort:"Turn into tasks",sorting:"Reading what you said…",addall:"Add these",close:"Close",nomic:"The in-app mic is not available here. Tap the box and use the mic on your keyboard.",none:"I found no task or date in that. Edit the text and try again.",raw:"Sorting is not available, so this will be saved as one task. Check it first.",loading:"Loading your data…",nodb:"Saving isn't available in this view. Anything you add will be lost when you close it.",fail:"That didn't save. Check your connection and try again.",bad:"Enter a number."},
+ar:{app:"يومي",today:"اليوم",tasks:"المهام",money:"المال",subs:"الاشتراكات",health:"الصحة",school:"الدراسة",personal:"شخصي",reframe:"Reframe",all:"الكل",what:"ما المطلوب؟",due:"تاريخ الاستحقاق",add:"إضافة",save:"حفظ",cancel:"إلغاء",del:"حذف",sure:"اضغط للتأكيد",list:"القائمة",empty:"لا يوجد شيء بعد.",clear:"لا شيء مستحق اليوم.",overdue:"متأخرة",spent:"مصروف هذا الشهر",income:"دخل هذا الشهر",expense:"مصروف",inc:"دخل",amount:"المبلغ (ريال)",name:"الاسم",date:"التاريخ",monthly:"شهري",yearly:"سنوي",next:"الدفعة القادمة",permonth:"الاشتراكات شهرياً",water:"أكواب الماء",sleep:"ساعات النوم",ex:"الرياضة (دقائق)",log:"صحتك اليوم",hist:"الأيام الأخيرة",hw:"واجب أو اختبار",subject:"المادة",open:"مهام مفتوحة",soon:"مستحق اليوم",up:"دفعات خلال ٧ أيام",other:"EN",settings:"الإعدادات",sync:"المزامنة",synchint:"سجّل الدخول بالمستخدم الذي أنشأته في Supabase، على كل جهاز.",email:"البريد الإلكتروني",pass:"كلمة المرور",signin:"تسجيل الدخول",signout:"تسجيل الخروج",now:"زامن الآن",synced:"تمت المزامنة",syncing:"جارٍ المزامنة…",syncfail:"تعذرت المزامنة. تحقق من الإنترنت. تغييراتك محفوظة وستُرسل لاحقاً.",backup:"النسخ الاحتياطي",export:"احفظ نسخة",import_:"استعادة",bkhint:"احفظ نسخة في تطبيق الملفات من وقت لآخر. الملفات المرفوعة تبقى على هذا الجهاز وغير مشمولة.",bkbad:"هذا ليس ملف نسخة احتياطية من يومي.",rtasks:"مهام Reframe",ptasks:"المهام الشخصية",cashs:"مدخرات نقدية",cash_:"إلى المدخرات النقدية",cashed:"حُوّل للمدخرات النقدية",projects:"المشاريع",pname:"اسم المشروع",step:"الخطوة القادمة",addp:"أضف مشروعاً",next_:"التالي",nostep:"لا توجد خطوة قادمة. أضف واحدة.",suggest:"اقترح خطوة",thinking:"أفكر…",addstep:"أضف هذه الخطوة",nosuggest:"لم أستطع اقتراح خطوة الآن. حاول مرة أخرى.",files:"الملفات",upload:"ارفع ملفات",uploading:"جارٍ الرفع…",ftypes:"صور أو PDF أو فيديو أو CSV أو نص، حتى ٣٢ ميغابايت للملف.",nofiles:"الرفع غير متاح هنا.",upfail:"تعذر رفع",dl:"حفظ",dlfail:"تعذر حفظ الملف هنا.",balance:"الرصيد",savings:"مدخرات البنك",setw:"تعديل الرصيد",quick:"اكتب أو الصق عملية شراء أو تحويل",qhint:"مثال: قهوة ١٨، أو وصلني ٥٠٠ من علي. لا تكتب أرقام البطاقة أو الحساب.",read:"اقرأها",cat:"التصنيف",save_:"إلى مدخرات البنك",wallet:"المحفظة",stats:"التحليل",food:"أكل ومشروبات",transport:"مواصلات",shopping:"تسوق",bills:"فواتير",subscr:"اشتراكات",healthc:"صحة",schoolc:"دراسة",cafe:"Reframe",other_:"أخرى",noamt:"لم أجد مبلغاً. أضفه، مثل: قهوة ١٨.",saved_:"حُوّل لمدخرات البنك",net:"الدخل ناقص المصروف",pace:"بهذا المعدل، مجموع الشهر",fast:"صرفك أسرع من الشهر الماضي.",slow:"صرفك أقل من الشهر الماضي.",same:"صرفك قريب من الشهر الماضي.",nocomp:"لا يوجد صرف من الشهر الماضي للمقارنة بعد.",sofar:"نفس الأيام من الشهر الماضي",top:"أكبر المشتريات",where:"أين ذهب المال",most:"أغلب الصرف على",voice:"صوت",vtitle:"قل مهامك ومواعيدك",vhelp:"اختر اللغة وتحدث. يمكنك أيضاً الكتابة أو استخدام ميكروفون لوحة المفاتيح.",stop:"إيقاف",listen:"أستمع…",sort:"حوّلها إلى مهام",sorting:"أقرأ ما قلته…",addall:"أضف هذه",close:"إغلاق",nomic:"ميكروفون التطبيق غير متاح هنا. اضغط على المربع واستخدم ميكروفون لوحة المفاتيح.",none:"لم أجد مهمة أو موعداً. عدّل النص وحاول مرة أخرى.",raw:"الفرز غير متاح، لذا سيُحفظ النص كمهمة واحدة. راجعه أولاً.",loading:"جارٍ تحميل بياناتك…",nodb:"الحفظ غير متاح هنا، وما تضيفه سيُفقد عند الإغلاق.",fail:"لم يتم الحفظ. تحقق من الاتصال وحاول مرة أخرى.",bad:"أدخل رقماً."}};
+let lang="en",tab="today",filter="all",edit=null,items=[],col=null,ready=false,msg="",armed=null;
+try{lang=localStorage.getItem("lang")||lang}catch(e){}
+const $=i=>document.getElementById(i),T=k=>S[lang][k];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>iso(new Date());
+const num=s=>{const v=String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("٫",".").trim();return v===""?0:Number(v)};
+const money=n=>(Math.round(n*100)/100).toLocaleString("en")+(lang==="ar"?" ر.س":" SAR");
+const nice=s=>s?new Date(s+"T12:00").toLocaleDateString(lang==="ar"?"ar-SA-u-ca-gregory":"en-GB",{day:"numeric",month:"short"}):"";
+const of=k=>items.filter(i=>i.k===k);
+function nextPay(s){const t=today(),[y,m,d]=s.next.split("-").map(Number);let n=s.next,i=0;while(n<t&&i<1200){i++;const mm=m-1+i*(s.cycle==="yearly"?12:1);n=iso(new Date(y,mm,Math.min(d,new Date(y,mm+1,0).getDate())))}return n}
+function field(id,label,type,val,cls){return `<div class="${cls||""}"><label for="${id}">${label}</label><input id="${id}" type="${type==="num"?"text":type}" ${type==="num"?'inputmode="decimal"':""} value="${esc(val)}"></div>`}
+function select(id,label,opts,val,cls){return `<div class="${cls||""}"><label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option value="${o}" ${o===val?"selected":""}>${T(o)}</option>`).join("")}</select></div>`}
+const buttons=()=>`<button class="primary ${edit?"":"full"}">${edit?T("save"):T("add")}</button>${edit?`<button type="button" data-act="cancel">${T("cancel")}</button>`:""}`;
+function row(i,main,sub,late){const chk=i.k==="task"?`<button class="check" data-act="toggle" data-id="${i.id}" aria-label="${esc(i.title)}" aria-pressed="${!!i.done}">✓</button>`:"";
+return `<div class="row ${i.done?"done":""}">${chk}<button class="t" data-act="edit" data-id="${i.id}"><b>${esc(main)}</b><span class="mute ${late?"late":""}">${esc(sub)}</span></button><button data-act="del" data-id="${i.id}">${armed===i.id?T("sure"):"✕"}<span hidden>${T("del")}</span></button></div>`}
+const taskRow=i=>{const late=!i.done&&i.due&&i.due<today();return row(i,i.title,[T(i.cat),i.subject,nice(i.due),late?T("overdue"):""].filter(Boolean).join(" · "),late)};
+const sortTasks=a=>a.sort((x,y)=>(!!x.done-!!y.done)||(x.due||"9999").localeCompare(y.due||"9999"));
+const list=(a,f,empty)=>a.length?a.map(f).join(""):`<p class="mute">${empty||T("empty")}</p>`;
+const subRow=s=>row(s,s.title,`${money(s.amt)} · ${T(s.cycle)} · ${nice(nextPay(s))}`);
+const stat=(l,v)=>`<div class="stat"><span>${l}</span><strong>${v}</strong></div>`;
+const month=type=>of("money").filter(m=>m.type===type&&m.date.slice(0,7)===today().slice(0,7)).reduce((a,m)=>a+m.amt,0);
+const CATS=["food","transport","shopping","bills","subscr","healthc","schoolc","cafe","other_"];
+let mview="wallet",mo=0,setw=false,pending=null;
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const wallet=()=>items.find(i=>i.id==="wallet");
+function totals(){const w=wallet();if(!w)return null;let bal=w.balance,sav=w.savings,cash=w.cash||0;of("money").forEach(m=>{if((m.ts||0)>w.at&&m.date>=w.asof&&m.date<=today()){if(m.type==="income")bal+=m.amt;else bal-=m.amt;if(m.type==="save")sav+=m.amt;if(m.type==="cash")cash+=m.amt}});return{bal,sav,cash}}
+const signed=m=>(m.type==="income"?"+":m.type==="save"||m.type==="cash"?"→ ":"−")+money(m.amt);
+const entryRow=m=>row(m,m.title,`${signed(m)} · ${m.type==="save"?T("saved_"):m.type==="cash"?T("cashed"):m.type==="income"?T("inc"):T(m.cat||"other_")} · ${nice(m.date)}`);
+const opt=(list,val,label)=>list.map(o=>`<option value="${o}" ${o===val?"selected":""}>${label(o)}</option>`).join("");
+function walletView(){const t=totals(),e=edit||pending||{};
+const head=`<div class="stats">${stat(T("balance"),t?money(t.bal):"—")}${stat(T("savings"),t?money(t.sav):"—")}${stat(T("cashs"),t?money(t.cash):"—")}</div>`;
+const set=setw||!t?`<form data-form="wallet">${field("w-bal",T("balance"),"num",t?Math.round(t.bal*100)/100:"")}${field("w-sav",T("savings"),"num",t?Math.round(t.sav*100)/100:"")}${field("w-cash",T("cashs"),"num",t?Math.round(t.cash*100)/100:"","full")}<button class="primary full">${T("save")}</button></form>`:`<p><button type="button" data-act="setw">${T("setw")}</button></p>`;
+const quick=`<h2>${T("quick")}</h2><textarea id="q-text" dir="auto" aria-label="${T("quick")}"></textarea><div class="mute">${T("qhint")}</div><p><button type="button" class="primary" data-act="read" style="width:100%">${T("read")}</button></p>`;
+const form=`<form>${field("f-title",T("name"),"text",e.title,"full")}${field("f-amt",T("amount"),"num",e.amt)}${field("f-date",T("date"),"date",e.date||today())}<div><label for="f-type">${T("list")}</label><select id="f-type">${opt(["expense","income","save","cash"],e.type,o=>T(o==="income"?"inc":o==="save"?"save_":o==="cash"?"cash_":o))}</select></div><div><label for="f-cat">${T("cat")}</label><select id="f-cat">${opt(CATS,e.cat||"other_",T)}</select></div>${edit||pending?`<button class="primary">${edit?T("save"):T("add")}</button><button type="button" data-act="cancel">${T("cancel")}</button>`:`<button class="primary full">${T("add")}</button>`}</form>`;
+return head+set+quick+form+list(of("money").sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0)).slice(0,40),entryRow)}
+function analysis(){const now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+mo,1),key=iso(first).slice(0,7),prevKey=iso(new Date(first.getFullYear(),first.getMonth()-1,1)).slice(0,7);
+const days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate(),upto=mo?31:now.getDate();
+const inMonth=k=>of("money").filter(m=>m.date.slice(0,7)===k&&m.date<=today());
+const sum=(a,type)=>a.filter(m=>m.type===type).reduce((x,m)=>x+m.amt,0);
+const cur=inMonth(key),prev=inMonth(prevKey),spent=sum(cur,"expense"),inc=sum(cur,"income");
+const before=sum(prev.filter(m=>+m.date.slice(8)<=upto),"expense");
+const by={};cur.filter(m=>m.type==="expense").forEach(m=>{const c=m.cat||"other_";by[c]=(by[c]||0)+m.amt});const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+const verdict=!before?T("nocomp"):spent>before*1.1?T("fast"):spent<before*.9?T("slow"):T("same");
+return `<div class="two"><button type="button" data-act="mo" data-id="-1">‹</button><button type="button" disabled>${first.toLocaleDateString(lang==="ar"?"ar-SA-u-ca-gregory":"en-GB",{month:"long",year:"numeric"})}</button><button type="button" data-act="mo" data-id="1" ${mo?"":"disabled"}>›</button></div>
+<div class="stats" style="margin-top:8px">${stat(T("expense"),money(spent))}${stat(T("inc"),money(inc))}${stat(T("net"),money(inc-spent))}${mo?"":stat(T("pace"),money(spent/upto*days))}</div>
+<p class="${before&&spent>before*1.1?"late":""}"><b>${verdict}</b>${before?`<br><span class="mute">${T("sofar")}: ${money(before)}</span>`:""}</p>
+${cats.length?`<p>${T("most")} <b>${T(cats[0][0])}</b> (${Math.round(cats[0][1]/spent*100)}%).</p><h2>${T("where")}</h2>${cats.map(([c,v])=>`<div style="margin-bottom:10px"><div class="two"><span style="flex:1">${T(c)}</span><span>${money(v)} · ${Math.round(v/spent*100)}%</span></div><div class="bar"><i style="width:${v/spent*100}%"></i></div></div>`).join("")}<h2>${T("top")}</h2>${cur.filter(m=>m.type==="expense").sort((a,b)=>b.amt-a.amt).slice(0,3).map(entryRow).join("")}`:`<p class="mute">${T("empty")}</p>`}`}
+async function readQuick(){const raw=$("q-text").value.trim();if(!raw)return;const text=raw.replace(/SA[0-9 ]{20,}/gi,"").replace(/\d{9,}/g,"");
+let out=null;const btn=document.querySelector("[data-act=read]");btn.disabled=true;
+try{if(!ai)throw 0;out=await ai.json(`Read one money note or bank/STC Pay message, Arabic or English. Today is ${today()}. Reply JSON only: {"title":"short, same language","amt":0,"type":"expense"|"income"|"save"|"cash" (cash means money set aside as cash savings),"cat":one of ${CATS.join(",")},"date":"YYYY-MM-DD"}. amt is the transaction amount, never the remaining balance. The note:\n${text}`)}catch(e){}
+if(!out){const m=text.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/,/g,"").match(/\d+(\.\d+)?/);out={title:text.slice(0,60),amt:m?+m[0]:0,type:/got|received|salary|وصل|استلم|راتب|إيداع/i.test(text)?"income":"expense",cat:guessCat(text)}}
+btn.disabled=false;
+if(!(+out.amt>0)){msg="noamt";return render(true)}
+pending={title:String(out.title||text).slice(0,80),amt:+out.amt,type:["expense","income","save","cash"].includes(out.type)?out.type:"expense",cat:CATS.includes(out.cat)?out.cat:"other_",date:/^\d{4}-\d\d-\d\d$/.test(out.date)&&out.date<=today()?out.date:today()};
+edit=null;msg="";$("view").innerHTML="";render();$("f-title").scrollIntoView({block:"center"})}
+let renewing=false;
+async function renew(){if(renewing||!ready)return;renewing=true;
+for(const s of of("sub")){const t=today(),since=s.since||t,day=s.day||+s.next.slice(8);let n=s.next,c=0;
+while(n<=t&&c<240){c++;if(n>=since){const id="r-"+s.id+"-"+n;if(!items.some(x=>x.id===id))await put({id,k:"money",title:s.title,amt:s.amt,date:n,type:"expense",cat:"subscr",ts:Date.now()})}
+const[y,m]=n.split("-").map(Number),mm=m-1+(s.cycle==="yearly"?12:1);n=iso(new Date(y,mm,Math.min(day,new Date(y,mm+1,0).getDate())))}
+if(n!==s.next||!s.since||!s.day)await put({...s,next:n,since,day})}
+renewing=false}
+let assets=null,downloads=null,busy="",ideas={};
+const ICON=f=>f.type.startsWith("image/")?`<img src="${blobs[f.asset]||""}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px">`:"📄";
+function projectCard(p){const steps=p.steps||[],n=steps.findIndex(s=>!s.done),idea=ideas[p.id];
+return `<div class="card"><div class="two"><b style="flex:1;overflow-wrap:anywhere">${esc(p.title)}</b><button type="button" style="flex:none" data-act="del" data-id="${p.id}" aria-label="${T("del")}">${armed===p.id?T("sure"):"✕"}</button></div>
+${n<0?`<p class="mute">${T("nostep")}</p>`:`<div class="row"><button type="button" class="check" data-act="done-step" data-id="${p.id}" aria-label="${esc(steps[n].t)}">✓</button><div class="t"><span class="mute">${T("next_")}</span><b>${esc(steps[n].t)}</b></div></div>`}
+${steps.filter((s,i)=>!s.done&&i!==n).map(s=>`<div class="mute">• ${esc(s.t)}</div>`).join("")}
+<form data-form="step" data-id="${p.id}"><input class="full" id="s-${p.id}" aria-label="${T("step")}" placeholder="${T("step")}"><button class="primary full">${T("add")}</button></form>
+${idea?`<p class="mute" dir="auto">${esc(idea.text||T(idea.key))}</p>${idea.text?`<button type="button" data-act="use-idea" data-id="${p.id}">${T("addstep")}</button>`:""}`:""}</div>`}
+async function suggest(p){if(ideas[p.id]?.key==="thinking")return;ideas[p.id]={key:"thinking"};render(true);
+try{if(!ai)throw 0;const r=await ai(`A cafe and shisha lounge owner has a project. Suggest the single next concrete step, one short sentence, in the language of the project name. Reply with the step only.\nProject: ${p.title}\nDone: ${(p.steps||[]).filter(s=>s.done).map(s=>s.t).join("; ")}\nAlready planned: ${(p.steps||[]).filter(s=>!s.done).map(s=>s.t).join("; ")}`);ideas[p.id]={text:r.text.trim()}}catch(e){ideas[p.id]={key:"nosuggest"}}render(true)}
+const TYPES={csv:"text/csv",md:"text/markdown",txt:"text/plain",json:"application/json"};
+async function upload(list){if(!assets||!col)return;const failed=[];busy="uploading";render(true);
+for(const f of list){try{const type=TYPES[f.name.split(".").pop().toLowerCase()];const r=await assets.upload(f,type?{type}:undefined);await put({id:newId(),k:"file",title:f.name,asset:r.id,type:r.contentType,ts:Date.now()})}catch(e){failed.push(f.name+(e?.message?" ("+e.message+")":""))}}
+busy="";render(true);if(failed.length)$("note").textContent=T("upfail")+": "+failed.join(", ")}
+async function save(f){try{const b=await idb("readonly",s=>s.get(f.asset));await downloads.save({filename:f.title,data:b})}catch(e){$("note").textContent=T("dlfail")}}
+const fileRow=f=>`<div class="row">${ICON(f)}<a class="t" href="${blobs[f.asset]||"#"}" target="_blank" rel="noopener" style="color:inherit" dir="auto">${esc(f.title)}</a>${downloads?`<button type="button" data-act="save-file" data-id="${f.id}">${T("dl")}</button>`:""}<button type="button" data-act="del" data-id="${f.id}" aria-label="${T("del")}">${armed===f.id?T("sure"):"✕"}</button></div>`;
+function syncBox(){const s=session();if(!s)return `<h2>${T("sync")}</h2><p class="mute">${T("synchint")}</p><form data-form="login">${field("l-email",T("email"),"email","","full")}${field("l-pass",T("pass"),"password","","full")}<button class="primary full">${T("signin")}</button></form><p class="late" id="l-err" role="alert">${esc(loginErr)}</p>`;
+return `<h2>${T("sync")}</h2><p class="mute">${esc(s.email||"")}<br>${syncState==="error"?T("syncfail"):syncState==="ok"?T("synced")+" "+syncAt:T("syncing")}</p><div class="two"><button type="button" data-act="syncnow">${T("now")}</button><button type="button" data-act="signout">${T("signout")}</button></div>`}
+let loginErr="";window.onsync=()=>{if(tab==="settings"&&ready)render(true)};
+const views={
+settings(){return `${syncBox()}<h2>${T("backup")}</h2><div class="two"><button type="button" data-act="export">${T("export")}</button><button type="button" data-act="import">${T("import_")}</button></div><input type="file" id="bk" accept=".json,application/json" hidden><p class="mute">${T("bkhint")}</p>`},
+today(){const t=today(),week=iso(new Date(Date.now()+7*864e5)),open=of("task").filter(i=>!i.done),due=sortTasks(open.filter(i=>i.due&&i.due<=t));
+return `<div class="stats">${stat(T("balance"),totals()?money(totals().bal):"—")}${stat(T("open"),open.length)}${stat(T("spent"),money(month("expense")))}${stat(T("permonth"),money(of("sub").reduce((a,s)=>a+(s.cycle==="yearly"?s.amt/12:s.amt),0)))}</div><h2>${T("soon")}</h2>${list(due,taskRow,T("clear"))}<h2>${T("up")}</h2>${list(of("sub").filter(s=>nextPay(s)<=week),subRow)}`},
+tasks(){const e=edit||{};
+return `<form>${field("f-title",T("what"),"text",e.title,"full")}${select("f-cat",T("list"),["personal","reframe","school"],e.cat||"personal")}${field("f-due",T("due"),"date",e.due)}${buttons()}</form><h2>${T("ptasks")}</h2>${list(sortTasks(of("task").filter(i=>i.cat==="personal")),taskRow)}`},
+reframe(){return `<h2>${T("rtasks")}</h2>${list(sortTasks(of("task").filter(i=>i.cat==="reframe")),taskRow)}<h2>${T("projects")}</h2><form data-form="project">${field("p-name",T("pname"),"text","","full")}${field("p-step",T("step"),"text","","full")}<button class="primary full">${T("addp")}</button></form>${list(of("project").sort((a,b)=>b.ts-a.ts),projectCard)}<h2>${T("files")}</h2>${assets?`<input type="file" id="up" multiple hidden accept="image/*,video/mp4,video/webm,application/pdf,.csv,.txt,.md,.json"><button type="button" class="primary" data-act="pick" style="width:100%" ${busy?"disabled":""}>${T(busy||"upload")}</button><div class="mute">${T("ftypes")}</div>`:`<p class="mute">${T("nofiles")}</p>`}<div style="margin-top:8px">${list(of("file").sort((a,b)=>b.ts-a.ts),fileRow)}</div>`},
+school(){const e=edit||{};return `<form>${field("f-title",T("hw"),"text",e.title,"full")}${field("f-subject",T("subject"),"text",e.subject)}${field("f-due",T("due"),"date",e.due)}${buttons()}</form>${list(sortTasks(of("task").filter(i=>i.cat==="school")),taskRow)}`},
+money(){return `<div class="chips">${["wallet","stats"].map(v=>`<button type="button" data-act="mview" data-id="${v}" aria-pressed="${mview===v}">${T(v)}</button>`).join("")}</div>`+(mview==="stats"?analysis():walletView())},
+subs(){const e=edit||{};return `<form>${field("f-title",T("name"),"text",e.title,"full")}${field("f-amt",T("amount"),"num",e.amt)}${select("f-cycle",T("list"),["monthly","yearly"],e.cycle)}${field("f-next",T("next"),"date",e.next||today(),"full")}${buttons()}</form>${list(of("sub").sort((a,b)=>nextPay(a).localeCompare(nextPay(b))),subRow)}`}};
+function render(keep){const typed={};if(keep)document.querySelectorAll("#view input:not([type=file]),#view select,#view textarea").forEach(x=>typed[x.id]=x.value);
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("title").textContent=T("app");$("lang").textContent=T("other");
+$("date").textContent=new Date().toLocaleDateString(lang==="ar"?"ar-SA-u-ca-gregory":"en-GB",{weekday:"long",day:"numeric",month:"long"});
+$("nav").innerHTML=["today","tasks","reframe","school","money","subs"].map(k=>`<button data-tab="${k}" aria-pressed="${tab===k}">${T(k)}</button>`).join("");
+$("note").textContent=msg?T(msg):"";
+$("view").innerHTML=ready?views[tab]():`<p class="mute">${T("loading")}</p>`;
+voiceLabels();
+for(const id in typed)if($(id))$(id).value=typed[id]}
+async function put(it){const i=items.findIndex(x=>x.id===it.id),old=items[i];if(i<0)items.push(it);else items[i]=it;msg=col?"":"nodb";render(true);
+if(col)try{const{id,...d}=it;await col.doc(id).set(d)}catch(e){if(old)items[items.findIndex(x=>x.id===it.id)]=old;else items=items.filter(x=>x.id!==it.id);msg="fail";render(true)}}
+async function drop(id){const old=items.find(x=>x.id===id);items=items.filter(x=>x.id!==id);if(edit&&edit.id===id)edit=null;render();
+if(col)try{await col.doc(id).delete();if(old.k==="file"&&assets)assets.delete(old.asset).catch(()=>{})}catch(e){items.push(old);msg="fail";render()}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id==="lang"){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lang)}catch(x){}render(true);return}
+if(b.dataset.tab){tab=b.dataset.tab;edit=null;pending=null;setw=false;msg="";armed=null;render();scrollTo(0,0);return}
+const{act,id}=b.dataset;if(!act)return;const it=items.find(x=>x.id===id);
+if(act==="filter"){filter=id;render()}
+if(act==="cancel"){edit=null;pending=null;$("view").innerHTML="";render()}
+if(act==="mview"){mview=id;edit=null;pending=null;render()}
+if(act==="mo"){mo=Math.min(0,mo+Number(id));render()}
+if(act==="setw"){setw=true;render(true)}
+if(act==="read")readQuick();
+if(act==="pick")$("up").click();
+if(act==="import")$("bk").click();
+if(act==="syncnow")sync();
+if(act==="signout"){signOut();render()}
+if(act==="export")share.save({filename:"myday-backup-"+today()+".json",data:new Blob([JSON.stringify(read())],{type:"application/json"})});
+if(act==="save-file")save(it);
+if(act==="suggest")suggest(it);
+if(act==="done-step"){const s=it.steps.map(x=>({...x})),n=s.findIndex(x=>!x.done);if(n>=0){s[n].done=true;put({...it,steps:s})}}
+if(act==="use-idea"){const t=ideas[id].text;delete ideas[id];put({...it,steps:[...(it.steps||[]),{t,done:false}]})}
+if(act==="toggle")put({...it,done:!it.done});
+if(act==="del"){if(armed===id){armed=null;drop(id)}else{armed=id;render(true)}}
+if(act==="edit"){pending=null;mview="wallet";tab=it.k==="task"?(it.cat==="school"?"school":"tasks"):it.k==="money"?"money":"subs";edit=it;render();scrollTo(0,0)}});
+document.addEventListener("change",e=>{if(e.target.id==="bk"){const f=e.target.files[0];if(f)f.text().then(t=>{const d=JSON.parse(t);if(!d||Array.isArray(d)||!Object.values(d).every(x=>x&&typeof x.k==="string"&&/^(task|money|sub|wallet|project|file|health)$/.test(x.k)))throw 0;write(o=>Object.assign(o,d));emit()}).catch(()=>{$("note").textContent=T("bkbad")});return}if(e.target.id==="up"){const f=[...e.target.files];e.target.value="";upload(f)}});
+document.addEventListener("submit",e=>{e.preventDefault();const v=i=>$(i)?$(i).value.trim():"";
+const fm=e.target.dataset.form;
+if(fm==="login"){const email=v("l-email"),pass=$("l-pass").value;if(!email||!pass)return;loginErr="";return signIn(email,pass).then(()=>{if($("l-pass"))$("l-pass").value="";render()}).catch(x=>{loginErr=x.message||T("syncfail");render(true)})}
+if(fm==="project"){const title=v("p-name"),t=v("p-step");if(!title)return $("p-name").focus();$("view").innerHTML="";return put({id:newId(),k:"project",title,steps:t?[{t,done:false}]:[],ts:Date.now()})}
+if(fm==="step"){const p=items.find(x=>x.id===e.target.dataset.id),t=v("s-"+p.id);if(!t)return;$("s-"+p.id).value="";return put({...p,steps:[...(p.steps||[]),{t,done:false}]})}
+if(e.target.dataset.form==="wallet"){const bal=num(v("w-bal")),sav=num(v("w-sav")),cash=num(v("w-cash"));if(![bal,sav,cash].every(isFinite)){msg="bad";return render(true)}setw=false;msg="";$("view").innerHTML="";return put({id:"wallet",k:"wallet",balance:bal,savings:sav,cash,at:Date.now(),asof:today()})}const id=edit?edit.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);let it;
+{const title=v("f-title");if(!title)return $("f-title").focus();
+if(tab==="tasks")it={id,k:"task",title,cat:v("f-cat"),due:v("f-due"),subject:edit?.subject||"",done:!!edit?.done};
+if(tab==="school")it={id,k:"task",title,cat:"school",due:v("f-due"),subject:v("f-subject"),done:!!edit?.done};
+if(tab==="money"||tab==="subs"){const amt=num(v("f-amt"));if(!(amt>0)){msg="bad";return render(true)}
+it=tab==="money"?{id,k:"money",title,amt,date:v("f-date")||today(),type:v("f-type"),cat:v("f-cat"),ts:edit?edit.ts||0:Date.now()}:{id,k:"sub",title,amt,cycle:v("f-cycle"),next:v("f-next")||today(),since:today(),day:+(v("f-next")||today()).slice(8)}}}
+edit=null;pending=null;msg="";$("view").innerHTML="";if(it.k==="task"&&it.cat!=="personal")tab=it.cat;put(it).then(renew)});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,found=[],ai=null,noMic=!SR,run=0;
+const status=k=>$("v-status").textContent=k?T(k):"";
+function voiceLabels(){$("mic").textContent="🎙 "+T("voice");$("gear").setAttribute("aria-label",T("settings"));$("gear").setAttribute("aria-pressed",tab==="settings");$("v-title").textContent=T("vtitle");$("v-help").textContent=T(noMic?"nomic":"vhelp");$("v-speak").hidden=noMic;
+document.querySelectorAll("[data-say]").forEach(b=>{const on=rec&&rec.lang===b.dataset.say;b.textContent=on?T("stop"):b.dataset.say==="ar-SA"?"🎙 العربية":"🎙 English";b.setAttribute("aria-pressed",!!on)});
+$("v-go").textContent=T(found.length?"addall":"sort");$("v-close").textContent=T("close")}
+function stop(){if(rec){const r=rec;rec=null;r.onresult=r.onerror=r.onend=null;r.stop()}status();voiceLabels()}
+function listen(code){const same=rec&&rec.lang===code;stop();if(same)return;found=[];$("v-found").innerHTML="";
+const r=new SR();r.lang=code;r.continuous=true;r.interimResults=true;const box=$("v-text"),base=box.value?box.value+" ":"";
+r.onresult=e=>{box.value=base+Array.from(e.results,x=>x[0].transcript).join(" ")};
+r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture"){noMic=true;stop()}};
+r.onend=()=>{rec=null;status();voiceLabels()};
+try{r.start();rec=r;status("listen")}catch(e){noMic=true}voiceLabels()}
+function showFound(){$("v-found").innerHTML=found.map((f,i)=>`<div class="row"><div class="t"><b>${esc(f.title)}</b><span class="mute">${esc([T(f.cat),nice(f.due)].filter(Boolean).join(" · "))}</span></div><button type="button" data-rm="${i}" aria-label="${T("del")}">✕</button></div>`).join("");voiceLabels()}
+const guessCat=t=>[["food",/coffee|food|lunch|dinner|breakfast|restaurant|قهوة|أكل|غداء|عشاء|فطور|مطعم/i],["transport",/fuel|petrol|uber|careem|taxi|بنزين|وقود|أوبر|كريم|تاكسي/i],["bills",/bill|electric|water|internet|phone|فاتورة|كهرباء|ماء|انترنت|إنترنت|جوال/i],["healthc",/pharmacy|doctor|clinic|صيدلية|دكتور|عيادة/i],["schoolc",/school|book|university|مدرسة|جامعة|كتاب/i],["cafe",/reframe|ريفريم/i],["shopping",/shop|clothes|amazon|noon|ملابس|تسوق|أمازون|نون/i]].find(c=>c[1].test(t))?.[0]||"other_";
+function parseNote(text){const W=[["sunday","الأحد"],["monday","الاثنين"],["tuesday","الثلاثاء"],["wednesday","الأربعاء"],["thursday","الخميس"],["friday","الجمعة"],["saturday","السبت"]];
+const ahead=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+return text.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).split(/[\n.،,;؛]+|\s+(?:and then|also|وبعدين|وكمان|وأيضا)\s+/i).map(s=>s.trim()).filter(Boolean).map(s=>{const low=s.toLowerCase();let due="",m;
+if(/after tomorrow|بعد (بكرة|بكره|غد)/.test(low))due=ahead(2);else if(/tomorrow|بكرة|بكره|باكر|غدا|غداً/.test(low))due=ahead(1);else if(/today|اليوم/.test(low))due=today();
+else{const i=W.findIndex(([en,ar])=>low.includes(en)||low.includes(ar)||low.includes(ar.replace("أ","ا").replace("إ","ا")));
+if(i>=0)due=ahead((i-new Date().getDay()+7)%7||7);
+else if(m=low.match(/(\d{1,2})\/(\d{1,2})/)){const y=new Date().getFullYear(),d=+m[1],mo=+m[2];if(mo>0&&mo<13&&d>0&&d<32){due=iso(new Date(y,mo-1,d));if(due<today())due=iso(new Date(y+1,mo-1,d))}}}
+return{title:s,cat:/reframe|ريفريم|cafe|كافيه|المقهى/i.test(s)?"reframe":/school|exam|homework|مدرسة|جامعة|اختبار|واجب/i.test(s)?"school":"personal",due}})}
+async function sort(){stop();const text=$("v-text").value.trim();if(!text)return;found=parseNote(text);status(found.length?"":"none");
+$("v-go").disabled=false;showFound()}
+function closeSheet(){run++;stop();$("v-go").disabled=false;$("sheet").hidden=true}
+$("mic").onclick=()=>{$("sheet").hidden=false;status();voiceLabels()};
+$("v-close").onclick=closeSheet;
+$("v-text").oninput=()=>{if(found.length){found=[];status();showFound()}};
+$("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.say)listen(b.dataset.say);
+if(b.dataset.rm!==undefined){found.splice(+b.dataset.rm,1);showFound()}
+if(b.id==="v-go"){if(!found.length)return sort();if(!ready)return;const add=found;found=[];$("v-text").value="";showFound();closeSheet();edit=null;tab=add.every(f=>f.cat===add[0].cat)&&add[0].cat!=="personal"?add[0].cat:"tasks";
+add.forEach(f=>put({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),k:"task",...f,subject:"",done:false}))}});
+render();
+(async()=>{if(!window.claude)return;const get=async n=>{try{return await window.claude.use(n)}catch(e){return null}};get("sample").then(x=>ai=x);get("assets").then(x=>{assets=x;if(x)render(true)});get("downloads").then(x=>{downloads=x;if(x)render(true)})})();
+(async()=>{let db=null,user=null;try{if(window.claude){db=await window.claude.use("db");user=await window.claude.use("user")}}catch(e){}
+if(!db||!user){ready=true;msg="nodb";return render()}
+try{const c=db.collection("data/users/"+await user.id());const timer=setTimeout(()=>{if(!ready){msg="fail";render()}},10000);
+c.onSnapshot(s=>{if(!ready&&s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(timer);const first=!ready;col=c;ready=true;items=s.docs.map(d=>({...d.data(),id:d.id}));if(first)msg="";render(true);if(!s.metadata?.fromCache)renew()},()=>{msg="fail";render(true)})}catch(e){msg="fail";render()}})();
+</script>
+</body>
+</html>
