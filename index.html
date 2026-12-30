@@ -11,126 +11,130 @@
 <meta name="theme-color" content="#0d1630">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="A daily personal organizer in Arabic and English. You add tasks, school deadlines, subscriptions, and see what matters today. A live sky that follows the hour, with an assistant you can talk to, and tabs at the bottom like a phone app.">
+<meta name="claude:search" content="A daily personal organizer in Arabic and English. You add tasks, school deadlines, subscriptions, and see what matters today. Solid, bold colours in three looks, with an assistant you can talk to, and tabs at the bottom like a phone app.">
 <link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Alexandria;src:url(fonts/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+600-6FF,U+FB50-FDFF,U+FE70-FEFF}
-:root{--ink:#fff6e6;--mute:#fff6e6c4;--line:#fff6e62e;--fill:#fff6e614;--sand:#ffe2b0;--on:#1b1744;--warn:#ffb59c;--sky1:#0b1030;--sky2:#1b1f52;--light:#aebcff;--dock:calc(74px + env(safe-area-inset-bottom));color-scheme:dark}
+/* three solid looks, picked in Settings */
+:root{--bg:#0f1730;--card:#1a2445;--ink:#f8f1e2;--mute:#b4b5c4;--line:#2d3860;--fill:#25305a;--pop:#f1d9a6;--on:#0f1730;--warn:#ff9f87;--top:#0f1730;--dock:calc(74px + env(safe-area-inset-bottom));color-scheme:dark}
+:root[data-look=black]{--bg:#000;--card:#17171a;--ink:#fff;--mute:#a5a5ad;--line:#2c2c31;--fill:#26262b;--pop:#fff;--on:#000;--warn:#ff8f7d;--top:#000}
+:root[data-look=light]{--bg:#eef0f6;--card:#fff;--ink:#12182b;--mute:#5b6278;--line:#dfe2ec;--fill:#eef0f6;--pop:#2443e6;--on:#fff;--warn:#c0321a;--top:#12182b;color-scheme:light}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;touch-action:pan-y;-webkit-text-size-adjust:100%}
-html{background:var(--sky1)}
-body{margin:0;min-height:100lvh;color:var(--ink);font:16px/1.5 Alexandria,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(var(--dock) + 40px);-webkit-tap-highlight-color:transparent}
-#sky{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(var(--sky1),var(--sky2))}
-main,header{max-width:600px;margin:0 auto;padding:10px 20px}
+html{background:var(--bg)}
+body{margin:0;min-height:100lvh;background:var(--bg);color:var(--ink);font:16px/1.5 Alexandria,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(var(--dock) + 40px);-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--top);z-index:3}
+main,header{max-width:600px;margin:0 auto;padding:10px 16px}
 header{display:flex;align-items:center;gap:8px;padding-top:14px}
 header>div{flex:1;min-width:0}
-h1{font-size:17px;font-weight:600;margin:0;line-height:1.3}
-h2{font-size:21px;font-weight:600;margin:34px 0 8px;line-height:1.3}
-.say{font-size:clamp(33px,9.6vw,46px);font-weight:300;line-height:1.12;margin:4px 0 10px;text-wrap:balance;overflow-wrap:anywhere}
-[lang=ar] .say{line-height:1.35}
+h1{font-size:18px;font-weight:700;margin:0;line-height:1.3}
+h2{font-size:22px;font-weight:700;margin:32px 4px 10px;line-height:1.3;letter-spacing:-.01em}
+[lang=ar] h2{letter-spacing:0}
+#view>h2:first-child{margin-top:10px}
 .mute{color:var(--mute);font-size:14px}
 .late{color:var(--warn)}
-button,input,select,textarea{font:inherit;color:inherit;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--fill);padding:8px 14px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:48px;border-radius:16px;border:0;background:var(--fill);padding:8px 14px}
 button{cursor:pointer;touch-action:manipulation;transition:transform .15s}
-button:active{transform:scale(.95)}
-:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 input,select{width:100%;min-width:0}
 input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
-select option{color:#111;background:#fff}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;height:48px;text-align:start}
 input::-webkit-date-and-time-value{text-align:start}
 label{font-size:13px;color:var(--mute);display:block;margin-bottom:3px}
-.primary{background:var(--sand);color:var(--on);border-color:transparent;font-weight:600}
-.icon{width:48px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center}
-.icon svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.icon[aria-pressed=true]{background:var(--sand);color:var(--on)}
+.primary{background:var(--pop);color:var(--on);font-weight:600}
+.icon{width:48px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:600}
+.icon svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon[aria-pressed=true],.icon.primary{background:var(--pop);color:var(--on)}
 #note{color:var(--warn);font-size:14px}
 .two{display:flex;gap:8px;align-items:center}.two button{flex:1}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
 form .full{grid-column:1/-1}form>*{min-width:0}
-/* the sky over today */
-.arc{position:relative;margin:0 -8px;aspect-ratio:360/138}
-.arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
-.arc path{stroke:var(--line);stroke-width:1.5}.arc path.gone{stroke:var(--light);stroke-width:2.5;stroke-linecap:round}
-.arc line{stroke:var(--line)}
-#sun{position:absolute;width:64px;height:64px;min-height:0;margin:-32px;padding:0;border:0;border-radius:50%;background:none}
-#sun::before,.orb::before{content:"";position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,var(--light) 62%);box-shadow:0 0 34px 6px var(--light)}
-#sun.moon::before{background:radial-gradient(circle at 74% 34%,#0000 46%,#fff 48%);box-shadow:none;filter:drop-shadow(0 0 12px var(--light))}
-[dir=rtl] #sun.moon::before{transform:scaleX(-1)}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:26px -6px 0}
-.week button{border:0;background:none;padding:8px 0 6px;min-height:78px;display:grid;justify-items:center;align-content:start;gap:2px;font-size:12px;border-radius:20px}
-.week b{font-size:20px;font-weight:500;line-height:1.25;font-variant-numeric:tabular-nums}
-.week [aria-pressed=true]{background:var(--sand);color:var(--on)}
+/* the one loud thing on a page */
+.hero{display:block;width:100%;text-align:start;background:var(--pop);color:var(--on);border-radius:30px;padding:22px 22px 18px;margin:4px 0 0;font-weight:500}
+.hero .big{display:block;font-size:clamp(38px,11.6vw,56px);font-weight:700;line-height:1.02;letter-spacing:-.035em;overflow-wrap:anywhere;text-wrap:balance}
+[lang=ar] .hero .big{letter-spacing:0;line-height:1.25}
+.hero .sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:26px;font-size:15px;line-height:1.4}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:18px 0 0}
+.week button{background:none;padding:9px 0 7px;min-height:78px;display:grid;justify-items:center;align-content:start;gap:2px;font-size:12px;border-radius:20px}
+.week b{font-size:20px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.week [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .dots{display:flex;gap:3px;height:6px;margin-top:3px}
 .dots i{width:6px;height:6px;border-radius:50%;background:currentColor}.dots i.pay{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
-/* lists: open lines on the sky, no boxes */
-.row{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;min-height:68px}
-.t{flex:1;min-width:0;overflow-wrap:anywhere;text-align:start;background:none;border:0;border-radius:8px;padding:4px 0;display:flex;align-items:center;gap:12px}
-.t>span:first-child{flex:1;min-width:0}.t b{font-weight:500;font-size:17px;line-height:1.35;display:block}
-.when{flex:none;max-width:38%;text-align:end;font-size:14px;color:var(--mute)}.when.late{color:var(--warn)}.when.near{color:var(--sand);font-weight:600}
-.check{width:48px;height:48px;flex:none;padding:0;border:0;background:none;margin-inline-start:-9px;display:grid;place-items:center}
-.check i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 15px/1 system-ui;color:transparent}
+/* a list is one solid sheet */
+.list{background:var(--card);border-radius:26px;padding:4px 16px}
+.list>*+*{border-top:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:68px}
+.t{flex:1;min-width:0;overflow-wrap:anywhere;text-align:start;background:none;border-radius:8px;padding:4px 0;display:flex;align-items:center;gap:12px}
+.t>span:first-child{flex:1;min-width:0}.t b{font-weight:600;font-size:16.5px;line-height:1.35;display:block}
+.when{flex:none;max-width:38%;text-align:end;font-size:14px;color:var(--mute)}.when.late{color:var(--warn);font-weight:600}.when.near{color:var(--ink);font-weight:600}
+.check{width:48px;height:48px;flex:none;padding:0;background:none;margin-inline-start:-9px;display:grid;place-items:center}
+.check i{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--mute);display:grid;place-items:center;font:700 15px/1 system-ui;color:transparent}
 @property --left{syntax:"<angle>";inherits:false;initial-value:360deg}
-.done .check i{border:0;color:var(--on);background:radial-gradient(circle,var(--sand) 58%,#0000 60%),conic-gradient(var(--sand) var(--left),var(--line) 0);animation:drain 600s linear var(--gone,0s) both}
+.done .check i{border:0;color:var(--on);background:radial-gradient(circle,var(--pop) 56%,var(--card) 58% 62%,#0000 64%),conic-gradient(var(--pop) var(--left),var(--line) 0);animation:drain 600s linear var(--gone,0s) both}
 @keyframes drain{to{--left:0deg}}
 .just .check i{animation:drain 600s linear both,pop .35s cubic-bezier(.3,1.7,.5,1)}
 @keyframes pop{from{scale:.4}}
 .done .t b{text-decoration:line-through;color:var(--mute)}
-.pane{background:#0c0f3340;border:1px solid var(--line);border-radius:26px;padding:14px;margin:12px 0;scroll-margin:20px 0 calc(var(--dock) + 24px)}
-.pane form{margin:0}.pane .row+.mute,.pane .row~form{margin-top:10px}
-.composer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px;background:#0c0f3340;border:1px solid var(--line);border-radius:26px;padding:7px;margin:6px 0 20px}
-.composer>.ti{grid-column:1/3}.composer .ti input{border:0;background:none;font-size:17px}
-.composer .add{border-radius:20px;padding:0;font-size:26px;font-weight:400;line-height:1}
+.pane{background:var(--card);border-radius:26px;padding:16px;margin:12px 0;scroll-margin:20px 0 calc(var(--dock) + 24px)}
+.list>.pane{padding:14px 0;margin:0;border-radius:0}
+.pane form{margin:0}.pane .row{border-block:1px solid var(--line);margin-top:10px}.pane .row~*{margin-top:10px}
+.composer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;background:var(--card);border-radius:26px;padding:7px;margin:4px 0 0}
+.composer>.ti{grid-column:1/3}.composer .ti input{background:none;font-size:17px;height:54px}
+.composer .add{border-radius:20px;padding:0;font-size:28px;font-weight:400;line-height:1}
 .composer .more{display:none}.composer:focus-within .more,.composer:has(.ti input:not(:placeholder-shown)) .more{display:block;padding:0 7px 7px}
 .composer .more:last-child{grid-column:span 2}
-/* subscriptions: a line through time, wider gap = longer wait */
-.rail{margin-top:22px}
-.pay-row{display:grid;grid-template-columns:52px 18px minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:8px;padding:0;position:relative;min-height:62px;margin-top:var(--gap,0)}
-.pay-row .d{text-align:center;line-height:1.1;font-size:13px;color:var(--mute)}.pay-row .d b{display:block;font-size:27px;font-weight:300;color:var(--ink);font-variant-numeric:tabular-nums}
-.pay-row .n{justify-self:center;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--sky2)}
-.pay-row::before{content:"";position:absolute;inset-inline-start:70px;bottom:calc(50% + 8px);height:calc(100% + var(--gap,0px) - 16px);width:2px;background:var(--line)}
-.pay-row.first::before{display:none}
-.pay-row.first .n{width:18px;height:18px;border:0;background:var(--light);box-shadow:0 0 18px 4px var(--light)}
-.pay-row strong{display:block;font-weight:500;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.pay-row .p{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pay-row.first strong{font-size:20px;font-weight:600}
+.composer+.list{margin-top:18px}
+/* subscriptions, closest first */
+.pay-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:0 14px;align-items:center;width:100%;text-align:start;background:none;border-radius:0;padding:10px 0;min-height:74px}
+.pay-row .d{text-align:center;line-height:1.15;font-size:12.5px;color:var(--mute)}.pay-row .d b{display:block;font-size:24px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.pay-row strong{display:block;font-weight:600;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere}.pay-row .p{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;gap:12px;margin:16px 6px 12px;font-size:15px}
+/* pick a look */
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.looks button{min-height:92px;border-radius:22px;display:grid;align-content:space-between;justify-items:start;padding:12px;font-size:14px;font-weight:600;background:var(--b);color:var(--i);box-shadow:inset 0 0 0 1px var(--line)}
+.looks button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--p)}
+.looks [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--p)}
 /* dock */
-.dockbar{position:fixed;inset-inline:0;bottom:0;padding:0 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:600px;margin:0 auto;align-items:center}
-.dockbar::before{content:"";position:absolute;inset:-34px -100vw 0;background:linear-gradient(#0000,var(--sky2) 70%);pointer-events:none;opacity:.85}
-nav{position:relative;flex:1;min-width:0;display:flex;height:64px;padding:0;border-radius:32px;border:1px solid var(--line);background:#14163f8c;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px #ffffff2b,0 12px 34px #05082266}
-nav::before{content:"";position:absolute;top:4px;bottom:4px;width:calc(20% - 2px);inset-inline-start:calc(var(--i)*20% + 1px);border-radius:26px;background:var(--sand);transition:inset-inline-start .42s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+.dockbar{position:fixed;inset-inline:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:600px;margin:0 auto;align-items:center}
+.dockbar::before{content:"";position:absolute;inset:-22px -100vw 0;background:linear-gradient(#0000,var(--bg) 44%);pointer-events:none}
+nav{position:relative;flex:1;min-width:0;display:flex;height:64px;padding:0;border-radius:24px;background:var(--card)}
+nav::before{content:"";position:absolute;top:5px;bottom:5px;width:calc(20% - 8px);inset-inline-start:calc(var(--i)*20% + 4px);border-radius:19px;background:var(--fill);transition:inset-inline-start .34s cubic-bezier(.3,1.25,.5,1),opacity .2s}
 nav.off::before{opacity:0}
-nav button{position:relative;flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:10px;display:grid;justify-items:center;align-content:center;gap:2px;transition:color .25s}
-nav button[aria-pressed=true]{color:var(--on);font-weight:600}
-.orb{position:relative;flex:none;width:64px;height:64px;border-radius:50%;padding:0;border:1px solid var(--line);background:#14163f8c;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
-.go-f #view{animation:slide .3s cubic-bezier(.2,.8,.3,1)}.go-b #view{animation:slide .3s cubic-bezier(.2,.8,.3,1);--from:-26px}
-[dir=rtl] .go-f #view{--from:-26px}[dir=rtl] .go-b #view{--from:26px}
-@keyframes slide{from{opacity:0;transform:translateX(var(--from,26px))}}
-/* talking: the page clears and the light comes to you */
+nav button{position:relative;flex:1 1 0;min-width:0;background:none;padding:0;font-size:10px;color:var(--mute);display:grid;justify-items:center;align-content:center;gap:2px;transition:color .25s}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.orb{position:relative;flex:none;width:64px;height:64px;border-radius:24px;padding:0;background:var(--pop);color:var(--on);display:grid;place-items:center}
+.orb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.go-f #view{animation:slide .26s cubic-bezier(.2,.8,.3,1)}.go-b #view{animation:slide .26s cubic-bezier(.2,.8,.3,1);--from:-22px}
+[dir=rtl] .go-f #view{--from:-22px}[dir=rtl] .go-b #view{--from:22px}
+@keyframes slide{from{opacity:0;transform:translateX(var(--from,22px))}}
+/* talking */
 .talking main,.talking header,.talking .dockbar{visibility:hidden}
-#sheet{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;gap:12px;max-width:600px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+#sheet{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;gap:12px;max-width:600px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
 #sheet[hidden]{display:none}
-#big{align-self:center;flex:none;width:min(46vw,24vh);aspect-ratio:1;border-radius:50%;border:0;padding:0;margin:3vh 0 1vh;background:radial-gradient(circle at 38% 32%,#fff,var(--light) 66%);box-shadow:0 0 80px 12px var(--light);transform:scale(calc(.86 + var(--lvl,0)*.35));animation:rise .5s cubic-bezier(.2,1.1,.4,1)}
-@keyframes rise{from{transform:translate(38vw,58vh) scale(.25)}}
+#big{flex:none;height:min(26vh,210px);display:flex;align-items:center;justify-content:center;gap:9px;background:var(--pop);border-radius:30px;margin-top:6px;transform-origin:100% 100%;animation:grow .32s cubic-bezier(.2,.9,.3,1)}
+#big i{width:13px;height:20%;min-height:13px;border-radius:7px;background:var(--on);transition:height .09s linear}
+@keyframes grow{from{opacity:0;transform:translateY(30px) scale(.94)}}
 #v-status{text-align:center;min-height:22px}
-#c-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;-webkit-mask:linear-gradient(#0000,#000 22px);mask:linear-gradient(#0000,#000 22px);padding-top:18px}
+#c-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:4px}
 .msg{max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start;font-size:18px;line-height:1.45}
-.msg.me{align-self:flex-end;background:#0c0f3359;border-radius:20px;padding:8px 14px;font-size:16px}
-.did{align-self:flex-start;font-size:14px;color:var(--sand);font-weight:500}
-#sheet textarea{min-height:52px;height:52px;resize:none;flex:1;min-width:0;padding-top:13px;background:#0c0f3359}
-#c-mic{min-height:58px;border-radius:29px;flex:none}
-#c-mic[aria-pressed=true]{background:#0c0f3380;color:var(--ink);border-color:var(--ink)}
+.msg.me{align-self:flex-end;background:var(--card);border-radius:20px;padding:8px 14px;font-size:16px}
+.did{align-self:flex-start;font-size:14px;font-weight:600}
+#sheet textarea{min-height:52px;height:52px;resize:none;flex:1;min-width:0;padding-top:13px;background:var(--card)}
+#c-mic{min-height:60px;border-radius:22px;flex:none;font-size:17px}
+#c-mic[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}#view,#big,.just .check i{animation:none!important}}
 </style>
+<script>try{document.documentElement.dataset.look=localStorage.getItem("myday-look")||"navy"}catch(e){}</script>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 <header><div><h1 id="title"></h1><div class="mute" id="date"></div></div><button id="lang" type="button" class="icon"></button><button id="gear" type="button" class="icon" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
 <main><div id="note" role="status"></div><div id="view"></div></main>
-<div class="dockbar"><nav id="nav"></nav><button id="mic" type="button" class="orb"></button></div>
+<div class="dockbar"><nav id="nav"></nav><button id="mic" type="button" class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6.500v11M12 3.500v17M16 7.500v9M20 10v4"/></svg></button></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
 <div class="two"><h1 id="v-title" style="flex:1"></h1><button type="button" id="c-sound" class="icon" style="flex:none"></button><button type="button" id="v-close" class="icon" style="flex:none">✕</button></div>
-<div id="big" aria-hidden="true"></div>
+<div id="big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="v-status" class="mute" role="status"></div>
 <div id="c-log" role="log" aria-live="polite"></div>
 <div class="two"><textarea id="v-text" dir="auto" rows="1"></textarea><button type="button" id="c-send" class="icon primary" style="flex:none;width:52px;height:52px">↑</button></div>
@@ -179,8 +183,8 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 </script>
 <script>
 const S={
-en:{app:"My Day",today:"Today",tasks:"Tasks",subs:"Subs",school:"School",personal:"Personal",reframe:"Reframe",what:"What needs doing?",due:"Due date",add:"Add",save:"Save",cancel:"Cancel",del:"Delete",sure:"Tap again",list:"List",empty:"Nothing here yet.",clears:"clears at",amount:"Amount (SAR)",name:"Name",date:"Date",monthly:"Monthly",yearly:"Yearly",next:"Next payment",hw:"Homework or exam",then:"Next:",free:"Nothing here. Enjoy it.",rwhat:"What does Reframe need?",every:"How often",addsub:"Add a subscription",renews:"{n} renews {d}",total:"{m} a month in total",subject:"Subject",other:"ع",settings:"Settings",sync:"Sync",synchint:"Sign in with the user you made in Supabase, on each device.",email:"Email",pass:"Password",signin:"Sign in",signout:"Sign out",now:"Sync now",synced:"Synced at",syncing:"Syncing…",syncfail:"Could not sync. Check your internet. Your changes are kept and will be sent later.",backup:"Backup",export:"Save a copy",import_:"Restore",bkhint:"Save a copy to Files now and then. Uploaded files stay on this device and are not included.",bkbad:"That is not a My Day backup file.",rtasks:"Reframe tasks",ptasks:"Personal tasks",projects:"Projects",pname:"Project name",step:"Next step",addp:"Add project",next_:"Next",nostep:"No next step yet. Add one.",suggest:"Suggest a next step",thinking:"Thinking…",addstep:"Add this step",nosuggest:"I could not suggest a step right now. Try again.",files:"Files",upload:"Upload files",uploading:"Uploading…",ftypes:"Images, PDF, video, CSV or text, up to 32 MB each.",nofiles:"Uploading is not available in this view.",upfail:"Could not upload",dl:"Save",dlfail:"Could not save the file in this view.",voice:"Talk",a_name:"Assistant",a_hello:"Hi! Tap the button and just talk to me. I can add tasks and exams, help you study and plan, or just chat.",a_ph:"Or type here…",a_talk:"Tap and talk",a_stop:"End",a_connect:"Connecting…",a_live:"I'm listening. Talk any time, even while I'm speaking.",a_send:"Send",a_sound:"Sound",a_add:"Added",a_change:"Changed",a_done:"Done",a_delete:"Deleted",a_name_:"New name",a_signin:"Sign in first: open Settings at the top.",a_setup:"Almost ready: the free Google key still needs to be added.",a_key:"Google didn't accept the key. It may need to be added again.",a_limit:"The free limit is used up for now. Try again later.",a_nomic:"I can't use the mic. Allow it in iPhone Settings, or type to me.",a_ended:"The talk ended. Tap to continue.",a_fail:"I couldn't connect. Check your internet and try again.",close:"Close",loading:"Loading your data…",nodb:"Saving isn't available in this view. Anything you add will be lost when you close it.",fail:"That didn't save. Check your connection and try again.",bad:"Enter a number."},
-ar:{app:"يومي",today:"اليوم",tasks:"المهام",subs:"اشتراكات",school:"الدراسة",personal:"شخصي",reframe:"Reframe",what:"ما المطلوب؟",due:"تاريخ الاستحقاق",add:"إضافة",save:"حفظ",cancel:"إلغاء",del:"حذف",sure:"اضغط للتأكيد",list:"القائمة",empty:"لا يوجد شيء بعد.",clears:"تُحذف الساعة",amount:"المبلغ (ريال)",name:"الاسم",date:"التاريخ",monthly:"شهري",yearly:"سنوي",next:"الدفعة القادمة",hw:"واجب أو اختبار",then:"بعدها:",free:"ما فيه شيء. ارتاح.",rwhat:"وش يحتاج Reframe؟",every:"التكرار",addsub:"أضف اشتراكاً",renews:"{n} يتجدد {d}",total:"المجموع {m} شهرياً",subject:"المادة",other:"EN",settings:"الإعدادات",sync:"المزامنة",synchint:"سجّل الدخول بالمستخدم الذي أنشأته في Supabase، على كل جهاز.",email:"البريد الإلكتروني",pass:"كلمة المرور",signin:"تسجيل الدخول",signout:"تسجيل الخروج",now:"زامن الآن",synced:"تمت المزامنة",syncing:"جارٍ المزامنة…",syncfail:"تعذرت المزامنة. تحقق من الإنترنت. تغييراتك محفوظة وستُرسل لاحقاً.",backup:"النسخ الاحتياطي",export:"احفظ نسخة",import_:"استعادة",bkhint:"احفظ نسخة في تطبيق الملفات من وقت لآخر. الملفات المرفوعة تبقى على هذا الجهاز وغير مشمولة.",bkbad:"هذا ليس ملف نسخة احتياطية من يومي.",rtasks:"مهام Reframe",ptasks:"المهام الشخصية",projects:"المشاريع",pname:"اسم المشروع",step:"الخطوة القادمة",addp:"أضف مشروعاً",next_:"التالي",nostep:"لا توجد خطوة قادمة. أضف واحدة.",suggest:"اقترح خطوة",thinking:"أفكر…",addstep:"أضف هذه الخطوة",nosuggest:"لم أستطع اقتراح خطوة الآن. حاول مرة أخرى.",files:"الملفات",upload:"ارفع ملفات",uploading:"جارٍ الرفع…",ftypes:"صور أو PDF أو فيديو أو CSV أو نص، حتى ٣٢ ميغابايت للملف.",nofiles:"الرفع غير متاح هنا.",upfail:"تعذر رفع",dl:"حفظ",dlfail:"تعذر حفظ الملف هنا.",voice:"تحدث",a_name:"المساعد",a_hello:"هلا! اضغط الزر وتكلم معي عادي. أقدر أضيف مهام واختبارات، وأساعدك تذاكر وترتب يومك، أو نسولف.",a_ph:"أو اكتب هنا…",a_talk:"اضغط وتكلم",a_stop:"إنهاء",a_connect:"جارٍ الاتصال…",a_live:"أسمعك. تكلم بأي وقت، حتى وأنا أتكلم.",a_send:"إرسال",a_sound:"الصوت",a_add:"أُضيف",a_change:"عُدّل",a_done:"تم",a_delete:"حُذف",a_name_:"الاسم الجديد",a_signin:"سجّل الدخول أولاً من الإعدادات بالأعلى.",a_setup:"باقي خطوة: إضافة مفتاح Google المجاني.",a_key:"لم يقبل Google المفتاح. قد تحتاج إلى إضافته مرة أخرى.",a_limit:"انتهى الحد المجاني حالياً. حاول لاحقاً.",a_nomic:"ما أقدر أستخدم الميكروفون. اسمح به من إعدادات الآيفون، أو اكتب لي.",a_ended:"انتهت المحادثة. اضغط للمتابعة.",a_fail:"تعذر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",close:"إغلاق",loading:"جارٍ تحميل بياناتك…",nodb:"الحفظ غير متاح هنا، وما تضيفه سيُفقد عند الإغلاق.",fail:"لم يتم الحفظ. تحقق من الاتصال وحاول مرة أخرى.",bad:"أدخل رقماً."}};
+en:{app:"My Day",today:"Today",tasks:"Tasks",subs:"Subs",school:"School",personal:"Personal",reframe:"Reframe",what:"What needs doing?",due:"Due date",add:"Add",save:"Save",cancel:"Cancel",del:"Delete",sure:"Tap again",list:"List",empty:"Nothing here yet.",clears:"clears at",amount:"Amount (SAR)",name:"Name",date:"Date",monthly:"Monthly",yearly:"Yearly",next:"Next payment",hw:"Homework or exam",then:"Next:",free:"Nothing here. Enjoy it.",rwhat:"What does Reframe need?",every:"How often",addsub:"Add a subscription",renews:"Renews {d}, {on}",total:"All subs per month",look:"Look",navy:"Navy",black:"Black",light:"Light",subject:"Subject",other:"ع",settings:"Settings",sync:"Sync",synchint:"Sign in with the user you made in Supabase, on each device.",email:"Email",pass:"Password",signin:"Sign in",signout:"Sign out",now:"Sync now",synced:"Synced at",syncing:"Syncing…",syncfail:"Could not sync. Check your internet. Your changes are kept and will be sent later.",backup:"Backup",export:"Save a copy",import_:"Restore",bkhint:"Save a copy to Files now and then. Uploaded files stay on this device and are not included.",bkbad:"That is not a My Day backup file.",rtasks:"Reframe tasks",ptasks:"Personal tasks",projects:"Projects",pname:"Project name",step:"Next step",addp:"Add project",next_:"Next",nostep:"No next step yet. Add one.",suggest:"Suggest a next step",thinking:"Thinking…",addstep:"Add this step",nosuggest:"I could not suggest a step right now. Try again.",files:"Files",upload:"Upload files",uploading:"Uploading…",ftypes:"Images, PDF, video, CSV or text, up to 32 MB each.",nofiles:"Uploading is not available in this view.",upfail:"Could not upload",dl:"Save",dlfail:"Could not save the file in this view.",voice:"Talk",a_name:"Assistant",a_hello:"Hi! Tap the button and just talk to me. I can add tasks and exams, help you study and plan, or just chat.",a_ph:"Or type here…",a_talk:"Tap and talk",a_stop:"End",a_connect:"Connecting…",a_live:"I'm listening. Talk any time, even while I'm speaking.",a_send:"Send",a_sound:"Sound",a_add:"Added",a_change:"Changed",a_done:"Done",a_delete:"Deleted",a_name_:"New name",a_signin:"Sign in first: open Settings at the top.",a_setup:"Almost ready: the free Google key still needs to be added.",a_key:"Google didn't accept the key. It may need to be added again.",a_limit:"The free limit is used up for now. Try again later.",a_nomic:"I can't use the mic. Allow it in iPhone Settings, or type to me.",a_ended:"The talk ended. Tap to continue.",a_fail:"I couldn't connect. Check your internet and try again.",close:"Close",loading:"Loading your data…",nodb:"Saving isn't available in this view. Anything you add will be lost when you close it.",fail:"That didn't save. Check your connection and try again.",bad:"Enter a number."},
+ar:{app:"يومي",today:"اليوم",tasks:"المهام",subs:"اشتراكات",school:"الدراسة",personal:"شخصي",reframe:"Reframe",what:"ما المطلوب؟",due:"تاريخ الاستحقاق",add:"إضافة",save:"حفظ",cancel:"إلغاء",del:"حذف",sure:"اضغط للتأكيد",list:"القائمة",empty:"لا يوجد شيء بعد.",clears:"تُحذف الساعة",amount:"المبلغ (ريال)",name:"الاسم",date:"التاريخ",monthly:"شهري",yearly:"سنوي",next:"الدفعة القادمة",hw:"واجب أو اختبار",then:"بعدها:",free:"ما فيه شيء. ارتاح.",rwhat:"وش يحتاج Reframe؟",every:"التكرار",addsub:"أضف اشتراكاً",renews:"يتجدد {d}، {on}",total:"مجموع الاشتراكات شهرياً",look:"الشكل",navy:"كحلي",black:"أسود",light:"فاتح",subject:"المادة",other:"EN",settings:"الإعدادات",sync:"المزامنة",synchint:"سجّل الدخول بالمستخدم الذي أنشأته في Supabase، على كل جهاز.",email:"البريد الإلكتروني",pass:"كلمة المرور",signin:"تسجيل الدخول",signout:"تسجيل الخروج",now:"زامن الآن",synced:"تمت المزامنة",syncing:"جارٍ المزامنة…",syncfail:"تعذرت المزامنة. تحقق من الإنترنت. تغييراتك محفوظة وستُرسل لاحقاً.",backup:"النسخ الاحتياطي",export:"احفظ نسخة",import_:"استعادة",bkhint:"احفظ نسخة في تطبيق الملفات من وقت لآخر. الملفات المرفوعة تبقى على هذا الجهاز وغير مشمولة.",bkbad:"هذا ليس ملف نسخة احتياطية من يومي.",rtasks:"مهام Reframe",ptasks:"المهام الشخصية",projects:"المشاريع",pname:"اسم المشروع",step:"الخطوة القادمة",addp:"أضف مشروعاً",next_:"التالي",nostep:"لا توجد خطوة قادمة. أضف واحدة.",suggest:"اقترح خطوة",thinking:"أفكر…",addstep:"أضف هذه الخطوة",nosuggest:"لم أستطع اقتراح خطوة الآن. حاول مرة أخرى.",files:"الملفات",upload:"ارفع ملفات",uploading:"جارٍ الرفع…",ftypes:"صور أو PDF أو فيديو أو CSV أو نص، حتى ٣٢ ميغابايت للملف.",nofiles:"الرفع غير متاح هنا.",upfail:"تعذر رفع",dl:"حفظ",dlfail:"تعذر حفظ الملف هنا.",voice:"تحدث",a_name:"المساعد",a_hello:"هلا! اضغط الزر وتكلم معي عادي. أقدر أضيف مهام واختبارات، وأساعدك تذاكر وترتب يومك، أو نسولف.",a_ph:"أو اكتب هنا…",a_talk:"اضغط وتكلم",a_stop:"إنهاء",a_connect:"جارٍ الاتصال…",a_live:"أسمعك. تكلم بأي وقت، حتى وأنا أتكلم.",a_send:"إرسال",a_sound:"الصوت",a_add:"أُضيف",a_change:"عُدّل",a_done:"تم",a_delete:"حُذف",a_name_:"الاسم الجديد",a_signin:"سجّل الدخول أولاً من الإعدادات بالأعلى.",a_setup:"باقي خطوة: إضافة مفتاح Google المجاني.",a_key:"لم يقبل Google المفتاح. قد تحتاج إلى إضافته مرة أخرى.",a_limit:"انتهى الحد المجاني حالياً. حاول لاحقاً.",a_nomic:"ما أقدر أستخدم الميكروفون. اسمح به من إعدادات الآيفون، أو اكتب لي.",a_ended:"انتهت المحادثة. اضغط للمتابعة.",a_fail:"تعذر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",close:"إغلاق",loading:"جارٍ تحميل بياناتك…",nodb:"الحفظ غير متاح هنا، وما تضيفه سيُفقد عند الإغلاق.",fail:"لم يتم الحفظ. تحقق من الاتصال وحاول مرة أخرى.",bad:"أدخل رقماً."}};
 let lang="en",tab="today",filter="all",edit=null,items=[],col=null,ready=false,msg="",armed=null;
 try{lang=localStorage.getItem("lang")||lang}catch(e){}
 const $=i=>document.getElementById(i),T=k=>S[lang][k];
@@ -198,7 +202,7 @@ const loc=()=>lang==="ar"?"ar-SA-u-ca-gregory":"en-GB",dayOf=n=>{const d=new Dat
 const gap=d=>Math.round((new Date(d+"T12:00")-dayOf(0))/864e5);
 const rel=d=>new Intl.RelativeTimeFormat(loc(),{numeric:"auto"}).format(gap(d),"day");
 const byDue=(x,y)=>(x.due||"9999").localeCompare(y.due||"9999"),sortTasks=a=>a.sort((x,y)=>(!!x.done-!!y.done)||byDue(x,y));
-const list=(a,f,empty)=>a.length?a.map(f).join(""):`<p class="mute">${empty||T("empty")}</p>`;
+const list=(a,f,empty)=>a.length?`<div class="list">${a.map(f).join("")}</div>`:`<p class="mute">${empty||T("empty")}</p>`;
 const formEnd=id=>`<button class="primary full">${T("save")}</button><button type="button" data-act="cancel">${T("cancel")}</button><button type="button" class="late" data-act="del" data-id="${id}">${T(armed===id?"sure":"del")}</button>`;
 let justTicked="";
 const CLEAR=10*60000; // ticked tasks delete themselves after 10 minutes
@@ -209,15 +213,11 @@ const side=tab==="today"?T(i.cat):i.subject||(g!==null&&g<=6?nice(i.due):"");
 return `<div class="row ${i.done?"done":""} ${justTicked===i.id?"just":""}"><button class="check" data-act="toggle" data-id="${i.id}" aria-label="${esc(i.title)}" aria-pressed="${!!i.done}"><i ${ticked?`style="--gone:-${Math.max(0,Math.round((Date.now()-i.doneAt)/1000))}s"`:""}>✓</i></button><button class="t" data-act="edit" data-id="${i.id}"><span><b><bdi>${esc(i.title)}</bdi></b><span class="mute">${esc(side||"")}</span></span><span class="when ${late?"late":!i.done&&g!==null&&g<=2?"near":""}">${esc(when)}</span></button></div>`}
 const composer=(ph,extra)=>edit?"":`<form class="composer" data-form="task"><div class="ti"><input id="f-title" type="text" dir="auto" autocomplete="off" placeholder="${ph}" aria-label="${ph}"></div><button class="primary add" aria-label="${T("add")}">+</button>${extra}</form>`;
 function subForm(e){return `<form data-form="sub">${field("f-title",T("name"),"text",e.title,"full")}${field("f-amt",T("amount"),"num",e.amt)}${select("f-cycle",T("every"),["monthly","yearly"],e.cycle)}${field("f-next",T("next"),"date",e.next||today(),"full")}${e.id?formEnd(e.id):`<button class="primary full">${T("add")}</button>`}</form>`}
-function subRow(s,n,all){if(edit?.id===s.id)return `<div class="pane">${subForm(edit)}</div>`;const d=nextPay(s),wait=n?gap(d)-gap(nextPay(all[n-1])):0,dt=new Date(d+"T12:00");
-return `<button type="button" class="pay-row ${n?"":"first"}" data-act="edit" data-id="${s.id}" style="--gap:${Math.min(56,wait*5)}px"><span class="d"><b>${dt.toLocaleDateString(loc(),{day:"numeric"})}</b>${dt.toLocaleDateString(loc(),{month:"short"})}</span><span class="n"></span><span><strong><bdi>${esc(s.title)}</bdi></strong><span class="mute">${T(s.cycle)}</span></span><span class="p"><strong>${money(s.amt)}</strong><span class="mute">${rel(d)}</span></span></button>`}
+function subRow(s){if(edit?.id===s.id)return `<div class="pane">${subForm(edit)}</div>`;const d=nextPay(s),dt=new Date(d+"T12:00");
+return `<button type="button" class="pay-row" data-act="edit" data-id="${s.id}"><span class="d"><b>${dt.toLocaleDateString(loc(),{day:"numeric"})}</b>${dt.toLocaleDateString(loc(),{month:"short"})}</span><span><strong><bdi>${esc(s.title)}</bdi></strong><span class="mute">${T(s.cycle)}</span></span><span class="p"><strong>${money(s.amt)}</strong><span class="mute">${rel(d)}</span></span></button>`}
 const subsByDate=()=>of("sub").sort((a,b)=>nextPay(a).localeCompare(nextPay(b)));
 function leftSay(n){if(lang==="ar")return n===0?"يومك فاضي":n===1?"باقي لك شيء واحد اليوم":n===2?"باقي لك شيئين اليوم":`باقي لك ${n.toLocaleString("ar-SA")} ${n<11?"أشياء":"شيء"} اليوم`;return n===0?"Nothing left for today":n===1?"One thing left today":`${n} things left today`}
 let pick=0;
-// The sun crosses the arc from 6 to 18, the moon from 18 to 6. In Arabic the day runs right to left.
-function sunAt(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,day=h>=6&&h<18,p=(day?h-6:(h+6)%24)/12,x=180-146*Math.cos(Math.PI*p)*(lang==="ar"?-1:1);return{day,p,x,y:124-100*Math.sin(Math.PI*p)}}
-function arc(){const s=sunAt(),path=lang==="ar"?"M326 124A146 100 0 0 0 34 124":"M34 124A146 100 0 0 1 326 124";
-return `<div class="arc"><svg viewBox="0 0 360 138" aria-hidden="true"><line x1="8" x2="352" y1="124" y2="124"/><path d="${path}"/><path class="gone" pathLength="1" stroke-dasharray="${s.p.toFixed(3)} 2" d="${path}"/></svg><button type="button" id="sun" class="${s.day?"":"moon"}" data-act="talk" aria-label="${T("voice")}" style="left:${(s.x/3.6).toFixed(2)}%;top:${(s.y/1.38).toFixed(2)}%"></button></div>`}
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let renewing=false;
 async function renew(){if(renewing||!ready)return;renewing=true;
@@ -244,19 +244,23 @@ const fileRow=f=>`<div class="row">${ICON(f)}<a class="t" href="${blobs[f.asset]
 function syncBox(){const s=session();if(!s)return `<h2>${T("sync")}</h2><p class="mute">${T("synchint")}</p><form data-form="login">${field("l-email",T("email"),"email","","full")}${field("l-pass",T("pass"),"password","","full")}<button class="primary full">${T("signin")}</button></form><p class="late" id="l-err" role="alert">${esc(loginErr)}</p>`;
 return `<h2>${T("sync")}</h2><p class="mute">${esc(s.email||"")}<br>${syncState==="error"?T("syncfail"):syncState==="ok"?T("synced")+" "+syncAt:T("syncing")}</p><div class="two"><button type="button" data-act="syncnow">${T("now")}</button><button type="button" data-act="signout">${T("signout")}</button></div>`}
 let loginErr="";window.onsync=()=>{if(tab==="settings"&&ready)render(true)};
+const LOOKS={navy:["#0f1730","#f8f1e2","#f1d9a6"],black:["#000","#fff","#fff"],light:["#fff","#12182b","#2443e6"]};
+const look=()=>document.documentElement.dataset.look||"navy";
+function setLook(k){document.documentElement.dataset.look=k;try{localStorage.setItem("myday-look",k)}catch(e){}document.querySelector("meta[name=theme-color]").content=getComputedStyle(document.documentElement).getPropertyValue("--top").trim()}
+const looks=()=>`<h2>${T("look")}</h2><div class="looks">${Object.entries(LOOKS).map(([k,[b,i,p]])=>`<button type="button" data-act="look" data-id="${k}" aria-pressed="${look()===k}" style="--b:${b};--i:${i};--p:${p}">${T(k)}</button>`).join("")}</div>`;
 const views={
-settings(){return `${syncBox()}<h2>${T("backup")}</h2><div class="two"><button type="button" data-act="export">${T("export")}</button><button type="button" data-act="import">${T("import_")}</button></div><input type="file" id="bk" accept=".json,application/json" hidden><p class="mute">${T("bkhint")}</p>`},
+settings(){return `${looks()}${syncBox()}<h2>${T("backup")}</h2><div class="two"><button type="button" data-act="export">${T("export")}</button><button type="button" data-act="import">${T("import_")}</button></div><input type="file" id="bk" accept=".json,application/json" hidden><p class="mute">${T("bkhint")}</p>`},
 today(){const t=today(),tasks=of("task"),left=tasks.filter(i=>!i.done&&i.due&&i.due<=t).length,next=tasks.filter(i=>!i.done&&i.due>t).sort(byDue)[0];
 const on=n=>{const d=iso(dayOf(n));return{d,tasks:tasks.filter(i=>i.due&&(n?i.due===d:i.due<=t)),subs:subsByDate().filter(s=>nextPay(s)===d)}},cur=on(pick);
 const week=[0,1,2,3,4,5,6].map(n=>{const o=on(n),dt=dayOf(n),k=o.tasks.filter(i=>!i.done).length;return `<button type="button" data-act="day" data-id="${n}" aria-pressed="${pick===n}" aria-label="${dt.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"})}, ${k+o.subs.length}"><span>${dt.toLocaleDateString(loc(),{weekday:"short"})}</span><b>${dt.toLocaleDateString(loc(),{day:"numeric"})}</b><span class="dots">${"<i></i>".repeat(Math.min(3,k))}${o.subs.length?'<i class="pay"></i>':""}</span></button>`}).join("");
-return `${arc()}<p class="say">${leftSay(left)}</p>${next?`<div class="mute" style="font-size:16px">${T("then")} <bdi>${esc(next.title)}</bdi>${lang==="ar"?"،":","} ${gap(next.due)>6?nice(next.due):rel(next.due)}</div>`:""}
-<div class="week">${week}</div><h2>${pick?dayOf(pick).toLocaleDateString(loc(),{weekday:"long"}):T("today")}</h2>${cur.tasks.length+cur.subs.length?sortTasks(cur.tasks).map(taskRow).join("")+(cur.subs.length?`<div class="rail">${cur.subs.map((s,i)=>subRow(s,i,cur.subs)).join("")}</div>`:""):`<p class="mute">${T("free")}</p>`}`},
+return `<div class="hero"><span class="big">${leftSay(left)}</span>${next?`<span class="sub"><span>${T("then")} <bdi>${esc(next.title)}</bdi></span><b>${gap(next.due)>6?nice(next.due):rel(next.due)}</b></span>`:""}</div>
+<div class="week">${week}</div><h2>${pick?dayOf(pick).toLocaleDateString(loc(),{weekday:"long"}):T("today")}</h2>${cur.tasks.length+cur.subs.length?`<div class="list">${sortTasks(cur.tasks).map(taskRow).join("")+cur.subs.map(subRow).join("")}</div>`:`<p class="mute">${T("free")}</p>`}`},
 tasks(){return `${composer(T("what"),`${select("f-cat",T("list"),["personal","reframe","school"],"personal","more")}${field("f-due",T("due"),"date","","more")}`)}<h2>${T("ptasks")}</h2>${list(sortTasks(of("task").filter(i=>i.cat==="personal")),taskRow)}`},
 reframe(){return `${composer(T("rwhat"),field("f-due",T("due"),"date","","more"))}<h2>${T("rtasks")}</h2>${list(sortTasks(of("task").filter(i=>i.cat==="reframe")),taskRow)}<h2>${T("projects")}</h2>${list(of("project").sort((a,b)=>b.ts-a.ts),projectCard)}<div class="pane"><form data-form="project">${field("p-name",T("pname"),"text","","full")}${field("p-step",T("step"),"text","","full")}<button class="primary full">${T("addp")}</button></form></div><h2>${T("files")}</h2>${list(of("file").sort((a,b)=>b.ts-a.ts),fileRow)}${assets?`<input type="file" id="up" multiple hidden accept="image/*,video/mp4,video/webm,application/pdf,.csv,.txt,.md,.json"><p><button type="button" data-act="pick" style="width:100%" ${busy?"disabled":""}>${T(busy||"upload")}</button></p><div class="mute">${T("ftypes")}</div>`:`<p class="mute">${T("nofiles")}</p>`}`},
 school(){return `${composer(T("hw"),`${field("f-subject",T("subject"),"text","","more")}${field("f-due",T("due"),"date","","more")}`)}${list(sortTasks(of("task").filter(i=>i.cat==="school")),taskRow)}`},
-subs(){const a=subsByDate(),n=a[0],total=a.reduce((x,s)=>x+(s.cycle==="yearly"?s.amt/12:s.amt),0);
-return `${n?`<p class="say">${T("renews").replace("{n}",()=>"<bdi>"+esc(n.title)+"</bdi>").replace("{d}",rel(nextPay(n)))}</p><div class="mute" style="font-size:16px">${T("total").replace("{m}",money(total))}</div><div class="rail">${a.map(subRow).join("")}</div>`:`<p class="mute">${T("empty")}</p>`}${edit?"":`<h2>${T("addsub")}</h2><div class="pane">${subForm({})}</div>`}`}};
-const TABS=["today","tasks","reframe","school","subs"],PIC={today:'<path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 4v3M4.5 8.5l2 1.8M19.500 8.500l-2 1.800"/>',tasks:'<path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/>',reframe:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 3v2.500M12 3v2.500"/>',school:'<path d="M12 5L2.500 9.500 12 14l9.500-4.500zM6 11.500V16c3 3 9 3 12 0v-4.500"/>',subs:'<path d="M20 11a8 8 0 0 0-14.500-3.500L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15M20 20v-5h-5"/>'};
+subs(){const a=subsByDate(),n=a[0],total=a.reduce((x,s)=>x+(s.cycle==="yearly"?s.amt/12:s.amt),0),top=n&&edit?.id!==n.id;
+return `${n?`${top?`<button type="button" class="hero" data-act="edit" data-id="${n.id}"><span class="big"><bdi>${esc(n.title)}</bdi></span><span class="sub"><b>${money(n.amt)}</b><span>${T("renews").replace("{d}",rel(nextPay(n))).replace("{on}",nice(nextPay(n)))}</span></span></button>`:""}<div class="total"><span class="mute">${T("total")}</span><b>${money(total)}</b></div>${list(top?a.slice(1):a,subRow," ")}`:`<p class="mute">${T("empty")}</p>`}${edit?"":`<h2>${T("addsub")}</h2><div class="pane">${subForm({})}</div>`}`}};
+const TABS=["today","tasks","reframe","school","subs"],PIC={today:'<path d="M4 9.500h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 14.500l2 2 4-4"/>',tasks:'<path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/>',reframe:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 3v2.500M12 3v2.500"/>',school:'<path d="M12 5L2.500 9.500 12 14l9.500-4.500zM6 11.500V16c3 3 9 3 12 0v-4.500"/>',subs:'<path d="M20 11a8 8 0 0 0-14.500-3.500L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15M20 20v-5h-5"/>'};
 function render(keep){const typed={};if(keep)document.querySelectorAll("#view input:not([type=file]),#view select,#view textarea").forEach(x=>typed[x.id]=x.value);
 const on=document.activeElement,focus=keep&&on&&on.closest("#view")&&/INPUT|TEXTAREA/.test(on.tagName)?on.id:"",sel=focus&&on.type==="text"?on.selectionStart:null;
 document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
@@ -284,7 +288,7 @@ if(b.id==="lang"){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lan
 if(b.dataset.tab){const from=TABS.indexOf(tab),to=b.dataset.tab;if(to!==tab){document.body.className="";void document.body.offsetWidth;document.body.className=TABS.indexOf(to)<from?"go-b":"go-f"}tab=to;edit=null;pick=0;msg="";armed=null;render();scrollTo(0,0);return}
 const{act,id}=b.dataset;if(!act)return;const it=items.find(x=>x.id===id);
 if(act==="day"){pick=+id;edit=null;render()}
-if(act==="talk")openSheet();
+if(act==="look"){setLook(id);render(true)}
 if(act==="cancel"){edit=null;armed=null;$("view").innerHTML="";render()}
 if(act==="pick")$("up").click();
 if(act==="import")$("bk").click();
@@ -372,38 +376,11 @@ if(b.id==="c-sound"){sound=sound==="on"?"off":"on";keep("myday-sound",sound);if(
 // The phone-call page is gone: keep only the name that was chosen there.
 async function dropPhone(){const j=items.find(i=>i.id==="jarvis");if(!j)return;if(j.name&&!items.some(i=>i.id==="assistant"))await put({id:"assistant",k:"assistant",name:j.name});await drop("jarvis")}
 render();
-// The live sky: colours follow the real hour, the light follows the sun, and it ripples with the voice.
-(()=>{const HOURS=[[0,"0b1030","1b1f52","aebcff"],[5,"1a1747","5a2f63","ff9e7a"],[7,"1f4f86","74557f","ffc07a"],[10,"1d6299","2a4583","ffe0a0"],[15,"1f5b91","3a4682","ffd98a"],[17.3,"3a2a6b","96435a","ff9a5c"],[18.5,"1e1a50","5a2b66","ff8a72"],[20.5,"0d1236","1f2258","b8c2ff"],[24,"0b1030","1b1f52","aebcff"]];
-const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),css=c=>"rgb("+c.map(x=>Math.round(x*255)).join(" ")+")";
-function hour(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,i=HOURS.findIndex(x=>x[0]>h),a=HOURS[i-1],b=HOURS[i],k=(h-a[0])/(b[0]-a[0]);return[1,2,3].map(n=>{const p=rgb(a[n]),q=rgb(b[n]);return p.map((v,j)=>v+(q[j]-v)*k)})}
-let col;const root=document.documentElement;function tint(){col=hour();["--sky1","--sky2","--light"].forEach((n,i)=>root.style.setProperty(n,css(col[i])));document.querySelector("meta[name=theme-color]").content=css(col[0]);
-const s=$("sun");if(s){const p=sunAt();s.style.left=p.x/3.6+"%";s.style.top=p.y/1.38+"%"}}
-tint();setInterval(tint,60000);
-const cv=$("sky"),gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});if(!gl)return;
-const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},pr=gl.createProgram();
-gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r,s;uniform float t,l,n;uniform vec3 a,b,c;
-void main(){vec2 p=gl_FragCoord.xy/r.x;float y=gl_FragCoord.y/r.y;
-vec2 q=p*vec2(1.6,1.);q+=.35*vec2(sin(q.y*3.1+t*.17),cos(q.x*2.7-t*.13));q+=.22*vec2(sin(q.y*5.3-t*.21),cos(q.x*4.9+t*.19));
-float f=.5+.5*sin(q.x*3.+q.y*4.2+t*.1),g=pow(.5+.5*sin(q.x*5.-q.y*2.6-t*.15),3.);
-vec3 k=mix(b,a,smoothstep(.0,.85,y+.22*(f-.5)));k+=(b-a*.4)*g*.22;
-float d=distance(p,s);k+=c*(exp(-d*3.6)*(.42+.5*l)*(.7+.3*f)+exp(-d*11.)*.22);
-k+=c*l*.16*sin(d*46.-t*7.)*exp(-d*4.5);
-vec2 e=gl_FragCoord.xy/13.,h=floor(e);float w=fract(sin(dot(h,vec2(41.3,289.1)))*45758.5);vec2 o=vec2(fract(w*57.),fract(w*131.))*.7+.15;k+=n*step(.9,w)*smoothstep(.13,.02,distance(fract(e),o))*(.45+.4*sin(t*(.6+w)+w*90.))*smoothstep(.62,.95,y);
-k*=mix(.62,1.,smoothstep(0.,.6,y));k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
-gl_FragColor=vec4(k,1.);}`));gl.linkProgram(pr);
-if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));cv.replaceWith(Object.assign(document.createElement("div"),{id:"sky"}));return}
-gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,"p");gl.vertexAttribPointer(gl.getAttribLocation(pr,"p"),2,gl.FLOAT,false,0,0);
-const u=n=>gl.getUniformLocation(pr,n),U={r:u("r"),s:u("s"),t:u("t"),l:u("l"),n:u("n"),a:u("a"),b:u("b"),c:u("c")},still=matchMedia("(prefers-reduced-motion:reduce)");
-let W=1,H=1,pos=null,lvl=0,last=0;const buf=new Uint8Array(256);
-const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.max(2,Math.round(W*.5));cv.height=Math.max(2,Math.round(H*.5));gl.viewport(0,0,cv.width,cv.height)};size();addEventListener("resize",size);
-cv.addEventListener("webglcontextlost",()=>{cv.style.visibility="hidden";root.style.background="linear-gradient(var(--sky1),var(--sky2)) fixed"});
-function frame(now){requestAnimationFrame(frame);const open=!$("sheet").hidden;if(document.hidden||now-last<(still.matches?1000:open?30:48))return;last=now;
-let want=0;if(talk&&talk.an){talk.an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));want=Math.min(1,m/70)}lvl+=(want-lvl)*.3;if(open)$("big").style.setProperty("--lvl",lvl.toFixed(3));
-const el=open?$("big"):$("sun"),b=el&&el.getBoundingClientRect(),to=b?[(b.left+b.width/2)/W,(H-b.top-b.height/2)/W]:[.86,H/W+.04];
-if(!pos||still.matches)pos=to;else{const k=b&&!open&&Math.abs(pos[0]-to[0])<.05?1:.16;pos=pos.map((v,i)=>v+(to[i]-v)*k)}
-gl.uniform2f(U.r,cv.width,cv.height);gl.uniform2f(U.s,pos[0],pos[1]);gl.uniform1f(U.t,still.matches?40:now/1000%5000);gl.uniform1f(U.l,lvl);{const h=new Date().getHours()+new Date().getMinutes()/60;gl.uniform1f(U.n,h<5||h>=20?1:h<6?6-h:h>=19?h-19:0)}gl.uniform3fv(U.a,col[0]);gl.uniform3fv(U.b,col[1]);gl.uniform3fv(U.c,col[2]);gl.drawArrays(gl.TRIANGLES,0,3)}
-requestAnimationFrame(frame)})();
+setLook(look());
+// The bars on the talk screen follow the real sound, yours and the assistant's.
+(()=>{const bars=[...$("big").children],mid=(bars.length-1)/2,buf=new Uint8Array(128);
+setInterval(()=>{if($("sheet").hidden||document.hidden)return;const an=talk&&talk.an;if(an)an.getByteFrequencyData(buf);
+bars.forEach((b,i)=>{const k=2+Math.round(Math.abs(i-mid)*3),v=an?Math.min(1,(buf[k]+buf[k+1]+buf[k+2])/612):[.1,.22,.4,.28,.5,.3,.42,.2,.1][i];b.style.height=Math.round(v*76)+"%"})},70)})();
 (async()=>{if(!window.claude)return;const get=async n=>{try{return await window.claude.use(n)}catch(e){return null}};get("sample").then(x=>ai=x);get("assets").then(x=>{assets=x;if(x)render(true)});get("downloads").then(x=>{downloads=x;if(x)render(true)})})();
 (async()=>{let db=null,user=null;try{if(window.claude){db=await window.claude.use("db");user=await window.claude.use("user")}}catch(e){}
 if(!db||!user){ready=true;msg="nodb";return render()}
